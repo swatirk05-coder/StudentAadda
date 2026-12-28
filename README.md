@@ -1,0 +1,2 @@
+# StudentAadda
+StudentAadda – Your All-in-One College Student Platform  StudentAadda is a student-focused digital platform designed to make college life easier, smarter, and more organized. Its primary aim is to provide students with essential academic resources, learning tools, career guidance, and student management features in one convenient place.  The platform brings together everything students need throughout their academic journey, helping them save time, stay productive, and focus on their goals
