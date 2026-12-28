@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudentAadda | College Student Platform</title>
+<meta name="claude:search" content="StudentAadda is a college student platform with attendance and CGPA calculators, notes, video lessons, roadmaps, books and internship links.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#17325c; --paper:#fbfcfe; --rule:#c9d5ea; --margin:#b8324f; --text:#1c2230; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:'Source Sans 3', sans-serif; background:var(--paper); color:var(--text); }
+header { background:var(--ink); color:#fff; padding:16px 24px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; }
+h1, h2, h3 { font-family:'Source Serif 4', serif; margin:0; }
+h2 { margin-bottom:16px; } h3 { margin:24px 0 8px; }
+main { max-width:1000px; margin:24px auto; padding:0 16px 0 24px; border-left:3px double var(--margin); }
+input, select, button { font:inherit; padding:8px 10px; border:1px solid var(--rule); border-radius:4px; }
+button { cursor:pointer; background:var(--ink); color:#fff; border-color:var(--ink); }
+button.danger { background:var(--margin); border-color:var(--margin); }
+nav button { background:transparent; border-color:transparent; }
+nav button.active { background:#fff; color:var(--ink); }
+:focus-visible { outline:3px solid #e0a100; outline-offset:2px; }
+[hidden] { display:none !important; }
+form { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px,1fr)); gap:8px; margin-bottom:20px; }
+.toolbar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+#search { flex:1; }
+table { display:block; overflow-x:auto; width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:9px 14px; border-bottom:1px solid var(--rule); white-space:nowrap; }
+th { color:var(--ink); border-bottom:2px solid var(--ink); }
+#stats { display:flex; flex-wrap:wrap; gap:32px; }
+#stats strong { display:block; font-size:2rem; color:var(--ink); }
+
+html { background:var(--paper); }
+input, select { background:var(--paper); color:var(--text); }
+h2, h3, th, #stats strong { color:var(--head); }
+:root { --head:#17325c; color-scheme:light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#131a28; --text:#e6ebf5; --rule:#36445f; --head:#a9c4f5; color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#131a28; --text:#e6ebf5; --rule:#36445f; --head:#a9c4f5; color-scheme:dark; }
+#msg { min-height:1.4em; color:var(--margin); margin:0 0 8px; }
+
+nav { display:flex; flex-wrap:wrap; gap:4px; }
+textarea { font:inherit; padding:8px; min-height:90px; grid-column:1/-1; background:var(--paper); color:var(--text); border:1px solid var(--rule); }
+a { color:var(--head); }
+.banner { position:relative; overflow:hidden; border-radius:12px; padding:28px; margin-bottom:24px; color:#fff; background:linear-gradient(120deg,#17325c,#5b3fa8,#b8324f,#17325c); background-size:300% 100%; animation:flow 12s ease infinite; }
+.banner p { position:relative; margin:0; font-size:1.2rem; }
+.banner b { font-size:3rem; display:inline-block; animation:bob 3s ease-in-out infinite; }
+.banner i { position:absolute; width:70px; height:70px; border-radius:50%; background:#fff2; right:8%; top:10%; animation:bob 5s ease-in-out infinite; }
+.banner i:nth-child(2) { right:22%; top:55%; width:40px; height:40px; animation-delay:-2s; }
+.banner i:nth-child(3) { right:3%; top:65%; width:25px; height:25px; animation-delay:-4s; }
+main section { animation:in .4s ease; }
+#stats div, .item, .tiles a { border:1px solid var(--rule); border-radius:8px; padding:12px 16px; }
+.item { display:flex; justify-content:space-between; gap:12px; margin-bottom:8px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+.tiles a { transition:transform .2s; } .tiles a:hover { transform:translateY(-4px); }
+.ring { --p:0; width:140px; height:140px; border-radius:50%; margin-top:16px; display:grid; place-items:center; background:conic-gradient(#b8324f calc(var(--p)*1%), var(--rule) 0); transition:--p 1s; }
+@property --p { syntax:'<number>'; inherits:false; initial-value:0; }
+.ring span { width:108px; height:108px; border-radius:50%; background:var(--paper); display:grid; place-items:center; font-size:2rem; }
+progress { width:100%; height:14px; accent-color:#b8324f; }
+#steps label { display:block; padding:8px 0; }
+.sub { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+@keyframes flow { 50% { background-position:100% 0; } }
+@keyframes bob { 50% { transform:translateY(-12px); } }
+@keyframes in { from { opacity:0; transform:translateY(10px); } }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+.card { border:1px solid var(--rule); border-top:4px solid var(--margin); border-radius:10px; padding:16px; transition:transform .2s; }
+.grid .card:hover { transform:translateY(-4px); } .card h3 { margin:0 0 8px; }
+.avatar { width:72px; height:72px; border-radius:50%; background:#5b3fa8; color:#fff; display:grid; place-items:center; font-size:2rem; }
+.chip { display:inline-block; border:1px solid var(--rule); border-radius:99px; padding:2px 10px; margin:0 6px 6px 0; }
+details.item { display:block; }
+.calc { border:1px solid var(--rule); border-radius:24px; padding:clamp(14px,4vw,40px); }
+.top { text-align:center; margin-bottom:20px; } .top h2 { font-size:2.2rem; margin:8px 0; }
+.badge { background:#e8f0ff; color:#1d4ed8; border-radius:99px; padding:5px 14px; font-weight:600; }
+.row { display:grid; grid-template-columns:2fr 1.2fr 1.2fr 36px; gap:10px; margin-bottom:10px; }
+.row input { min-width:0; width:100%; border-radius:14px; padding:11px 14px; }
+.lab { font-size:.8rem; font-weight:600; text-transform:uppercase; opacity:.6; }
+button.x, button.link { background:none; border:0; color:var(--text); opacity:.6; } button.link { color:#e23b3b; opacity:1; }
+button.soft { background:var(--rule); border-color:var(--rule); color:var(--text); border-radius:14px; font-weight:600; }
+.hint { margin:-4px 0 10px; font-size:.9rem; } .hint:empty { display:none; }
+.result { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; margin:24px 0 8px; padding:24px; border-radius:18px; color:#fff; background:linear-gradient(135deg,#2563eb,#4f46e5); }
+.result strong { display:block; font-size:2.6rem; } .result small { display:block; }
+.stats { display:flex; gap:12px; } .stats div { background:#fff2; border-radius:12px; padding:10px 18px; text-align:center; } .stats b { font-size:1.4rem; }
+main { max-width:1180px; }
+.duo { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:16px; align-items:start; margin-bottom:28px; }
+.duo .calc { padding:18px; min-width:0; } .duo .top h2 { font-size:1.6rem; }
+#stats { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>StudentAadda</h1>
+  <nav>
+    <button data-tab="dashboard" class="active">Dashboard</button>
+    
+    
+    
+  <button data-tab="notes">Notes</button><button data-tab="videos">Videos</button><button data-tab="roadmap">Roadmap</button><button data-tab="edu">Education portal</button><button data-tab="women">Internship site</button><button data-tab="depts">Department notes</button><button data-tab="qp">Question papers</button><button data-tab="about">About me</button></nav>
+</header>
+<main>
+  <section id="dashboard">
+    <div class="duo"><div class="calc"><div class="top"><span class="badge">100% Free • Instant Result</span><h2>Attendance Calculator</h2><p>Enter classes attended and held to see your percentage instantly.</p></div><p><label>Target % <input type="number" id="target" value="75" min="1" max="99"></label></p><div id="attCalc"></div>
+<button class="soft" id="addAtt">+ Add Subject</button> <button class="link" id="resetAtt">Reset</button><div id="attTotal"></div></div><div class="calc"><div class="top"><span class="badge">100% Free • Instant Result</span><h2>CGPA Calculator</h2><p>Enter your subject credits and scores (out of 100) to calculate CGPA instantly.</p></div><div id="subjects"></div>
+<button class="soft" id="addSub">+ Add Subject</button> <button class="link" id="resetGpa">Reset</button><div id="pct"></div>
+<details><summary>Grade cut-offs</summary><p><label>Minimum marks for grade points 10, 9, 8, 7, 6, 5, 4 <input id="cuts"></label></p></details>
+<div hidden><span id="gpa"></span><span id="ring"></span></div></div></div>
+    <h2>Dashboard</h2>
+    <div id="stats"></div>
+    <h3 hidden>Students by course</h3>
+    <table hidden><thead><tr><th>Course</th><th>Students</th></tr></thead><tbody id="courseRows"></tbody></table>
+  </section>
+
+  <section id="students" hidden>
+    <h2>Students</h2>
+    <p id="msg" role="status"></p>
+    <form id="studentForm">
+      <input type="hidden" id="editId">
+      <input id="roll" placeholder="Roll number" required>
+      <input id="name" placeholder="Full name" required>
+      <select id="course">
+        <option>BCA</option><option>B.Tech CSE</option><option>B.Sc IT</option><option>B.Com</option><option>BBA</option>
+      </select>
+      <select id="semester">
+        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+      </select>
+      <input id="email" type="email" placeholder="Email">
+      <input id="phone" type="tel" placeholder="Phone">
+      <button type="submit" id="saveBtn">Add student</button>
+      <button type="button" id="cancelBtn" hidden>Cancel</button>
+    </form>
+    <div class="toolbar">
+      <input id="search" placeholder="Search by name, roll or course">
+      
+    </div>
+    <table><thead><tr><th>Roll</th><th>Name</th><th>Course</th><th>Sem</th><th>Email</th><th>Phone</th><th>Actions</th></tr></thead><tbody id="studentRows"></tbody></table>
+  </section>
+
+  <section id="attendance" hidden>
+    <p>The attendance calculator is on the Dashboard.</p><h3>Daily register</h3>
+    <div class="toolbar"><label>Date <input type="date" id="attDate"></label></div>
+    <table><thead><tr><th>Roll</th><th>Name</th><th>Status</th></tr></thead><tbody id="attRows"></tbody></table>
+  </section>
+
+  <section id="marks" hidden>
+    <h2>Marks (out of 100)</h2>
+    <div class="toolbar"><label>Subject
+      <select id="subject"><option>Web Development</option><option>DBMS</option><option>Java</option><option>Mathematics</option></select>
+    </label></div>
+    <table><thead><tr><th>Roll</th><th>Name</th><th>Marks</th><th>Result</th></tr></thead><tbody id="markRows"></tbody></table>
+  </section>
+
+
+<section id="notes" hidden><h2>Notes</h2><form id="noteForm"><input id="noteTitle" placeholder="Title" required><textarea id="noteBody" placeholder="Write your note" required></textarea><button>Save note</button></form><div id="noteList"></div></section>
+<section id="roadmap" hidden><h2>Roadmap</h2><div class="toolbar"><select id="path"></select></div><progress id="prog" max="100"></progress><div id="steps"></div></section>
+<section id="videos" hidden><h2>Video lessons</h2><p>Each topic opens lessons on YouTube.</p><div id="videoList" class="tiles"></div></section>
+<section id="cheat" hidden><h2>Cheatsheet</h2></section><section id="edu" hidden><h2>Education portal</h2><div id="eduCards"></div></section>
+<section id="women" hidden><h2>Internship site</h2><p>Links to official and listing sites. Dates and rules change, so confirm before applying.</p><div id="womenCards"></div><h3>My applications</h3><form id="jobForm"><input id="company" placeholder="Company" required><input id="role" placeholder="Role" required>
+<select id="status"><option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option></select><button>Add application</button></form><div id="jobList"></div></section>
+<section id="depts" hidden><h2>Department notes</h2><div class="toolbar"><select id="dept" aria-label="Department"></select><select id="sem" aria-label="Semester"></select><input id="deptSearch" placeholder="Search notes"></div><div id="deptNotes"></div><h3>My notes for this department and semester</h3><textarea id="myDept" style="width:100%" placeholder="Type or paste your notes. They save as you type."></textarea></section>
+<section id="qp" hidden><h2>Question papers</h2><div class="card" style="text-align:center;padding:48px 16px"><h3 style="margin-top:0;font-size:2rem">Coming soon</h3><p>Question papers are not available yet.</p></div></section>
+<section id="about" hidden><h2>About me</h2><div class="card" style="margin-bottom:16px"><h3>About StudentAadda</h3>
+<p><b>StudentAadda – Your All-in-One College Student Platform</b></p>
+<p>StudentAadda is a student-focused digital platform designed to make college life easier, smarter, and more organized. Its primary aim is to provide students with essential academic resources, learning tools, career guidance, and student management features in one convenient place.</p>
+<p>The platform brings together everything students need throughout their academic journey, helping them save time, stay productive, and focus on their goals.</p>
+<h3>What StudentAadda Offers</h3><ul><li><b>Student Dashboard:</b> A centralized space to manage academic activities.</li><li><b>Attendance Calculator:</b> Track attendance and calculate attendance percentages.</li><li><b>CGPA Calculator:</b> Calculate grades and monitor academic performance.</li><li><b>Notes &amp; Video Lessons:</b> Access learning materials and educational resources.</li><li><b>Learning Roadmaps:</b> Explore structured learning paths to improve technical skills.</li><li><b>Internship Opportunities:</b> Discover internship platforms and career opportunities.</li><li><b>Department Notes:</b> Organize subject-wise and semester-wise study materials.</li><li><b>Student Management:</b> Maintain student records and academic information.</li></ul>
+<h3>Our Mission</h3>
+<p>Our mission is to make quality educational resources, academic tools, and career opportunities more accessible to every college student.</p>
+<p>We aim to create a supportive digital environment where students can learn, grow, organize their academic lives, and prepare for their professional future.</p>
+<p><b>One Platform. Multiple Opportunities. Smarter Student Life.</b></p>
+<p>Website developed by S. Gupta</p>
+<p><i>StudentAadda – Empowering Students Through Technology.</i></p></div><div id="profile" class="card"></div><div id="cloudBox" hidden class="card" style="margin-top:16px"><h3 style="margin-top:0">Cloud sync</h3>
+<form id="authForm"><input id="authEmail" type="email" placeholder="Login email" autocomplete="username" required><input id="authPass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" minlength="6" required><button value="in">Sign in</button><button value="up">Create account</button></form>
+<button id="signOut" type="button" hidden>Sign out</button><p id="cloudMsg" role="status"></p></div>
+<h3>Edit details</h3><form id="aboutForm"><input id="aName" placeholder="Name"><input id="aCourse" placeholder="Course and semester"><textarea id="aBio" placeholder="About you"></textarea><input id="aSkills" placeholder="Skills, separated by commas"><input id="aEmail" type="email" placeholder="Email"><input id="aLink" type="url" placeholder="GitHub or LinkedIn link"><button>Save profile</button></form></section>
+<section id="timetable" hidden><h2>Timetable</h2><form id="classForm"><select id="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select><input type="time" id="time" required><input id="className" placeholder="Class" required><button>Add class</button></form><div id="classList"></div></section>
+</main>
+<script>
+const KEY = 'collegeSMS';
+const $ = id => document.getElementById(id);
+
+let db = { students: [], attendance: {}, marks: {} };
+try { db = JSON.parse(localStorage.getItem(KEY)) || db; } catch (e) { console.warn(e); }
+
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { console.warn(e); } };
+if (!db.students.length) db.students = [
+  { id:'1', roll:'S001', name:'Sample Student One', course:'BCA', semester:'3', email:'', phone:'' },
+  { id:'2', roll:'S002', name:'Sample Student Two', course:'B.Tech CSE', semester:'5', email:'', phone:'' }
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const empty = cols => `<tr><td colspan="${cols}">No students yet. Add one in the Students tab.</td></tr>`;
+const fill = (id, rows, cols) => $(id).innerHTML = rows.join('') || empty(cols);
+
+// Tabs
+document.querySelectorAll('nav button').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== btn.dataset.tab);
+  render();
+});
+
+function renderDashboard() {
+  const records = Object.values(db.attendance).flatMap(day => Object.values(day));
+  const scores = Object.values(db.marks).flatMap(m => Object.values(m));
+  const att = records.length ? Math.round(records.filter(v => v === 'Present').length / records.length * 100) + '%' : '-';
+  const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : '-';
+  $('stats').innerHTML = [['Students', db.students.length]]
+    .map(([label, value]) => `<div><strong>${value}</strong>${label}</div>`).join('');
+  const counts = {};
+  db.students.forEach(s => counts[s.course] = (counts[s.course] || 0) + 1);
+  fill('courseRows', Object.entries(counts).map(([c, n]) => `<tr><td>${esc(c)}</td><td>${n}</td></tr>`), 2);
+}
+
+function renderStudents() {
+  const q = $('search').value.toLowerCase();
+  const list = db.students.filter(s => `${s.name} ${s.roll} ${s.course}`.toLowerCase().includes(q));
+  fill('studentRows', list.map(s => `<tr>
+    <td>${esc(s.roll)}</td><td>${esc(s.name)}</td><td>${esc(s.course)}</td><td>${s.semester}</td>
+    <td>${esc(s.email)}</td><td>${esc(s.phone)}</td>
+    <td><button onclick="editStudent('${s.id}')">Edit</button>
+    <button class="danger" onclick="deleteStudent('${s.id}', this)">Delete</button></td></tr>`), 7);
+  if (q && !list.length) $('studentRows').innerHTML = '<tr><td colspan="7">No matching students.</td></tr>';
+}
+
+function renderAttendance() {
+  const day = db.attendance[$('attDate').value] || {};
+  fill('attRows', db.students.map(s => `<tr><td>${esc(s.roll)}</td><td>${esc(s.name)}</td><td>
+    <select onchange="markAttendance('${s.id}', this.value)">
+    ${['', 'Present', 'Absent'].map(v => `<option value="${v}" ${day[s.id] === v ? 'selected' : ''}>${v || 'Not marked'}</option>`).join('')}
+    </select></td></tr>`), 3);
+}
+
+function renderMarks() {
+  const sub = $('subject').value;
+  fill('markRows', db.students.map(s => {
+    const m = db.marks[s.id]?.[sub];
+    return `<tr><td>${esc(s.roll)}</td><td>${esc(s.name)}</td>
+      <td><input type="number" min="0" max="100" value="${m ?? ''}" onchange="setMark('${s.id}', this.value)"></td>
+      <td>${m === undefined ? '-' : m >= 40 ? 'Pass' : 'Fail'}</td></tr>`;
+  }), 4);
+}
+
+function render() { renderDashboard(); renderStudents(); renderAttendance(); renderMarks(); }
+
+function resetForm() {
+  $('studentForm').reset();
+  $('editId').value = '';
+  $('saveBtn').textContent = 'Add student';
+  $('cancelBtn').hidden = true;
+}
+
+const FIELDS = ['roll', 'name', 'course', 'semester', 'email', 'phone'];
+
+$('studentForm').onsubmit = e => {
+  e.preventDefault();
+  const id = $('editId').value;
+  const data = Object.fromEntries(FIELDS.map(f => [f, $(f).value.trim()]));
+  if (db.students.some(s => s.roll === data.roll && s.id !== id)) return void ($('msg').textContent = 'That roll number already exists.');
+  if (id) Object.assign(db.students.find(s => s.id === id), data);
+  else db.students.push({ id: String(Date.now()), ...data });
+  $('msg').textContent = 'Saved.';
+  save(); resetForm(); render();
+};
+
+function editStudent(id) {
+  const s = db.students.find(s => s.id === id);
+  FIELDS.forEach(f => $(f).value = s[f]);
+  $('editId').value = id;
+  $('saveBtn').textContent = 'Save changes';
+  $('cancelBtn').hidden = false;
+  scrollTo(0, 0);
+}
+
+function deleteStudent(id, btn) {
+  if (btn.textContent !== 'Confirm delete') return void (btn.textContent = 'Confirm delete');
+  db.students = db.students.filter(s => s.id !== id);
+  delete db.marks[id];
+  Object.values(db.attendance).forEach(day => delete day[id]);
+  save(); resetForm(); render();
+}
+
+function markAttendance(id, value) {
+  const day = db.attendance[$('attDate').value] ||= {};
+  if (value) day[id] = value; else delete day[id];
+  save();
+}
+
+function setMark(id, value) {
+  const sub = $('subject').value;
+  db.marks[id] ||= {};
+  if (value === '') delete db.marks[id][sub];
+  else db.marks[id][sub] = Math.min(100, Math.max(0, Number(value)));
+  save(); renderMarks();
+}
+
+$('cancelBtn').onclick = resetForm;
+$('search').oninput = renderStudents;
+$('subject').onchange = renderMarks;
+$('attDate').onchange = renderAttendance;
+$('attDate').value = new Date().toLocaleDateString('en-CA');
+render();
+</script>
+<script>
+db.jobs ||= []; db.notes ||= []; db.classes ||= []; db.done ||= {}; db.subs ||= [{n:'Web Development',c:4,m:78},{n:'DBMS',c:4,m:85}];
+function gpa() {
+  const ok = db.subs.filter(s => s.c > 0 && s.m !== '');
+  const cr = ok.reduce((a,s) => a + +s.c, 0);
+  const g = cr ? ok.reduce((a,s) => a + s.c * point(+s.m), 0) / cr : 0;
+  $('gpa').textContent = cr ? g.toFixed(2) : '-';
+  $('ring').style.setProperty('--p', g * 10);
+  $('pct').textContent = cr ? 'Approximate percentage (CGPA × 9.5): ' + (g * 9.5).toFixed(1) + '%' : '';
+}
+function subjects() {
+  $('subjects').innerHTML = db.subs.map((s,i) => `<div class="sub">
+    <input aria-label="Subject" value="${esc(s.n)}" onchange="setSub(${i},'n',this.value)">
+    <label>Credits <input type="number" min="1" max="10" value="${esc(s.c)}" onchange="setSub(${i},'c',this.value)"></label>
+    <label>Marks <input type="number" min="0" max="100" value="${esc(s.m)}" onchange="setSub(${i},'m',this.value)"></label>
+    <button onclick="db.subs.splice(${i},1);save();subjects()">Remove</button></div>`).join('');
+  gpa();
+}
+function setSub(i,k,v) { db.subs[i][k] = k === 'n' || v === '' ? v : Math.max(0, Math.min(k === 'm' ? 100 : 10, +v)); save(); subjects(); }
+$('addSub').onclick = () => { db.subs.push({n:'',c:3,m:''}); save(); subjects(); };
+function lists() {
+  const draw = (el, key, text) => $(el).innerHTML = db[key].map((x,i) => `<div class="item"><span>${esc(text(x))}</span><button onclick="drop('${key}',${i})">Remove</button></div>`).join('') || '<p>Nothing added yet.</p>';
+  draw('jobList','jobs', j => `${j.company}: ${j.role} (${j.status})`);
+  draw('noteList','notes', n => `${n.title}\n${n.body}`);
+  draw('classList','classes', c => `${c.day} ${c.time}, ${c.name}`);
+}
+function drop(key,i) { db[key].splice(i,1); save(); lists(); }
+function onAdd(form, key, make) { $(form).onsubmit = e => { e.preventDefault(); db[key].push(make()); save(); $(form).reset(); lists(); }; }
+onAdd('jobForm','jobs', () => ({company:$('company').value, role:$('role').value, status:$('status').value}));
+onAdd('noteForm','notes', () => ({title:$('noteTitle').value, body:$('noteBody').value}));
+onAdd('classForm','classes', () => ({day:$('day').value, time:$('time').value, name:$('className').value}));
+const paths = {
+  'Web developer':['HTML','CSS','JavaScript','Git and GitHub','React','Node.js','Databases','Deploy a project'],
+  'Data analyst':['Excel','SQL','Statistics','Python','Pandas','Power BI','Portfolio project'],
+  'Java developer':['Core Java','Object-oriented programming','Data structures','SQL','Spring Boot','REST APIs','Build a project']
+};
+$('path').innerHTML = Object.keys(paths).map(p => `<option>${p}</option>`).join('');
+function roadmap() {
+  const p = $('path').value, done = db.done[p] ||= [];
+  $('steps').innerHTML = paths[p].map((s,i) => `<label><input type="checkbox" ${done.includes(s)?'checked':''} onchange="tick(${i})"> ${s}</label>`).join('');
+  $('prog').value = done.length / paths[p].length * 100;
+}
+function tick(i) { const p = $('path').value, s = paths[p][i], d = db.done[p]; d.includes(s) ? d.splice(d.indexOf(s),1) : d.push(s); save(); roadmap(); }
+$('path').onchange = roadmap;
+$('videoList').innerHTML = ['HTML and CSS','JavaScript','React','Node.js','DBMS','Java','Python','Data structures','Aptitude','Interview preparation']
+  .map(t => `<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t+' full course')}">▶ ${t}</a>`).join('');
+lists(); if (typeof point === "function") subjects(); roadmap();
+</script>
+<script>
+// Each module: [title | key notes | practice task]
+const SYL = [
+{n:'Computer Graphics',c:4,m:[
+'Graphics hardware (15%)|Raster displays redraw a pixel grid from a frame buffer. Random scan draws lines directly. GPUs process many vertices and pixels in parallel.|Compare raster and random scan in a table',
+'Primitives and clipping (20%)|DDA adds fractional increments. Bresenham uses integer decisions. Cohen-Sutherland gives each endpoint a 4-bit region code.|Code DDA, Bresenham line and midpoint circle',
+'Transformations (25%)|Homogeneous coordinates let translation, rotation and scaling all be matrix products. Order matters.|Rotate a triangle about an arbitrary point',
+'3D objects, colour and rendering (25%)|Bezier curves lie inside the control polygon hull. Gouraud interpolates colour, Phong interpolates normals.|Trace a depth-buffer example by hand',
+'Multimedia and animation (15%)|BMP is usually uncompressed, GIF is limited to 256 colours per frame, JPEG is lossy, MPEG compresses video.|Animate a car or an analog clock'],
+ch:['DDA: steps = max(|dx|,|dy|)','Bresenham (slope 0 to 1): p0 = 2dy - dx','Midpoint circle: p0 = 1 - r','Rotation: x\' = x cos t - y sin t, y\' = x sin t + y cos t','About a pivot: translate, rotate, translate back']},
+{n:'DBMS',c:4,m:[
+'Introduction and ER model (15%)|Three levels: external, conceptual, internal. ER diagrams show entities, attributes and relationships.|Draw an ER diagram for a library',
+'Relational model and SQL (20%)|Core algebra: select, project, union, difference, product, rename.|Write joins, GROUP BY, views and triggers',
+'Database design (20%)|1NF atomic values. 2NF no partial dependency. 3NF no transitive dependency. BCNF every determinant is a superkey.|Normalise one table up to BCNF',
+'Query processing and tuning (25%)|Push selections and projections down early. Main joins: nested loop, sort-merge, hash.|Draw and optimise a query tree',
+'Transactions and recovery|ACID properties. Two-phase locking gives conflict serializability but can deadlock.|Test schedules with a precedence graph'],
+ch:['SELECT cols FROM t WHERE cond GROUP BY c HAVING cond ORDER BY c','SELECT * FROM a JOIN b ON a.id = b.a_id','DDL: CREATE, ALTER, DROP. DML: INSERT, UPDATE, DELETE','ACID: atomicity, consistency, isolation, durability']},
+{n:'Java',c:4,m:[
+'OOP basics (20%)|Encapsulation, inheritance, polymorphism, abstraction. Strings are immutable.|Build a class hierarchy with overriding',
+'Packages, interfaces, exceptions (20%)|A class extends one class but can implement many interfaces. Checked exceptions must be caught or declared.|Write a custom exception',
+'Threads, strings, packages (20%)|Start threads with start(), not run(). synchronized guards shared data.|Solve producer-consumer',
+'Applets and Swing (20%)|Applets are obsolete but in the syllabus. Swing components sit in containers.|Make a Swing calculator',
+'Events, AWT, files (20%)|Sources fire events to registered listeners. Use try-with-resources for streams.|Read and write a text file'],
+ch:['public static void main(String[] args)','class B extends A implements I {}','try { } catch (IOException e) { } finally { }','new Thread(() -> work()).start();','a.equals(b) compares String contents']},
+{n:'Mathematics',c:4,m:[
+'Iterative methods (20%)|Bisection needs a sign change. Newton-Raphson converges fast near a simple root.|Find a root by three methods',
+'Interpolation (20%)|Newton forward or backward for equal spacing, Lagrange or divided difference for unequal.|Build a difference table',
+'Differentiation, integration, ODEs (30%)|Simpson 1/3 needs an even number of intervals, 3/8 a multiple of 3.|Solve one ODE by Euler and RK4',
+'Probability (15%)|Binomial: fixed trials. Poisson: rare events. Normal: continuous bell curve.|Solve one problem per distribution',
+'Dispersion and curve fitting (15%)|Least squares minimises the sum of squared errors.|Fit a line and a parabola'],
+ch:['Newton-Raphson: x1 = x0 - f(x0)/f\'(x0)','False position: x = (a f(b) - b f(a)) / (f(b) - f(a))','Trapezoidal: h/2 [y0 + yn + 2(rest)]','Simpson 1/3: h/3 [y0 + yn + 4(odd) + 2(even)]','Binomial mean np, variance npq. Poisson mean = variance']},
+{n:'Operating Systems',c:4,m:[
+'Introduction (15%)|The OS manages resources. System calls are how programs ask the kernel for services.|Compare batch, time sharing and real time',
+'Processes (25%)|States: new, ready, running, waiting, terminated. Deadlock needs mutual exclusion, hold and wait, no preemption, circular wait.|Solve FCFS, SJF, Round Robin and Banker\'s problems',
+'Memory (25%)|Paging avoids external fragmentation. Thrashing means more time paging than working.|Trace FIFO, LRU and Optimal replacement',
+'Devices (15%)|DMA moves data without the CPU copying each word. Spooling queues output.|Explain interrupt handling steps',
+'Files and security (20%)|Allocation: contiguous, linked, indexed. Authentication proves identity, authorisation grants access.|Compare allocation methods'],
+ch:['Turnaround = completion - arrival','Waiting = turnaround - burst','Effective access = (1-p) x memory time + p x fault time','Semaphore wait() decrements, signal() increments']},
+{n:'French',c:2,m:[
+'Childhood memories (20%)|Imparfait describes habits and background. Passé composé tells completed events.|Write five childhood sentences',
+'Planning a vacation (20%)|Futur simple: infinitive + ai, as, a, ons, ez, ont. Present continuous: être en train de.|Describe your next holiday',
+'At the hotel (15%)|Negation wraps the verb: ne...pas, ne...jamais, ne...rien.|Role-play a room booking',
+'Treasures of France (20%)|COD: le, la, les. COI: lui, leur. Both go before the verb.|Describe a monument',
+'Someone special (25%)|Adjectives agree in gender and number.|Describe a friend'],
+ch:['J\'ai mangé (passé composé)','Je suis allé(e) (with être)','Je mangeais (imparfait)','Je mangerai (futur)','Je voudrais réserver une chambre']},
+{n:'Self Reliance',c:4,m:[
+'Understanding self (10%)|Johari Window: open, blind, hidden, unknown.|Write your own SWOT',
+'Personality and attitude (15%)|Big Five: openness, conscientiousness, extraversion, agreeableness, neuroticism.|Analyse one attitude change',
+'Motivation and emotions (15%)|Motivation can be intrinsic or extrinsic.|Keep a week-long mood journal',
+'Social dynamics (15%)|Family, school, peers and media are agents of socialisation.|Discuss how rumours spread',
+'Individual, society, nation (15%)|Tolerance, integrity, accountability and diversity.|List fundamental duties with examples',
+'Organisational justice (15%)|Distributive, procedural and interactional justice.|Prepare a case study',
+'Employability skills (15%)|Plan actions, manage time, network and handle criticism.|Make a weekly time plan'],
+ch:['SWOT: strengths, weaknesses, opportunities, threats','Big Five: OCEAN','Johari: feedback and disclosure widen the open area']}];
+SYL.push(
+{n:'Engineering Chemistry',c:4,m:['Water technology (25%)|Hardness comes from calcium and magnesium salts, measured by EDTA titration. Softening: lime-soda, zeolite, ion exchange.|Solve hardness numericals','Fuels (15%)|Gross calorific value includes the latent heat of water vapour, net does not. Octane rates petrol, cetane diesel.|Solve combustion numericals','Instrumental analysis (20%)|IR shows bond vibrations, UV electronic transitions, NMR hydrogen environments. Beer-Lambert: A = εcl.|Interpret one spectrum of each type','Corrosion (20%)|The anode oxidises and corrodes. Control by coatings, inhibitors and cathodic protection.|Compare dry and wet corrosion','Polymers and lubricants (20%)|Addition polymers keep all monomer atoms; condensation usually releases a small molecule.|Calculate Mn and Mw'],ch:['A = εcl','Mn = ΣNiMi / ΣNi','Mw = ΣNiMi² / ΣNiMi']},
+{n:'Maths II',c:3,m:['Differential equations (30%)|Solution = complementary function + particular integral.|Solve Euler-Cauchy and Legendre equations','Laplace transform (15%)|Linear, with shifting and scaling properties.|Derive the standard transforms','Inverse Laplace (15%)|Convolution handles products in s. Used for initial value problems.|Solve an initial value problem','Complex functions (20%)|Analytic functions satisfy the Cauchy-Riemann equations.|Find a harmonic conjugate','Complex integration (20%)|The residue theorem gives closed integrals from singularities inside the curve.|Find residues at poles'],ch:['L{1} = 1/s','L{e^(at)} = 1/(s-a)','L{sin at} = a/(s²+a²)','u_x = v_y, u_y = -v_x','Integral = 2πi × sum of residues']},
+{n:'OOP with C++',c:4,m:['Introduction (10%)|OOP bundles data with the functions that use it.|Compare C and C++','Classes and objects (25%)|Constructors initialise, destructors clean up. Friends can access private members.|Write a class with a static member','Inheritance (20%)|A virtual base class removes duplicate copies in diamond inheritance.|Build Student, Exam, Result','Polymorphism (20%)|Overloading is compile time; virtual functions are runtime.|Overload + for complex numbers','Strings, files, exceptions, STL (25%)|STL has containers, iterators and algorithms.|Write a template stack'],ch:['class B : public A {};','virtual void show() = 0;','template <class T> T big(T a, T b);','try { throw 1; } catch (int e) {}']},
+{n:'Basic Electronics',c:4,m:['Diodes|A diode conducts mainly in forward bias.|Draw rectifier waveforms','BJT|Configurations: common base, emitter, collector. IE = IB + IC.|Solve a biasing problem','FET|Voltage controlled, with high input impedance.|Compare JFET and MOSFET','Op-amps|An ideal op-amp has infinite gain and input impedance.|Design inverting and non-inverting amplifiers','Digital electronics|NAND and NOR are universal gates.|Simplify Boolean expressions'],ch:['IC = β IB','Inverting gain = -Rf/R1','Non-inverting gain = 1 + Rf/R1']},
+{n:'French Grammar I',c:2,m:['About oneself|Possessives agree with the thing owned: mon, ma, mes.|Introduce your family','Lifestyle|Pronominal verbs take me, te, se, nous, vous, se.|Describe your daily routine','Personal activities|Regular IR verbs: is, is, it, issons, issez, issent.|Write about party preparations','French culture|Disjunctive pronouns: moi, toi, lui, elle, nous, vous, eux, elles.|Do a comprehension passage'],ch:['Je me lève','Nous finissons','Chez moi']},
+{n:'Data Science',c:4,m:['Introduction (15%)|Combines statistics, programming and domain knowledge.|Install Python and pandas','Data analytics (20%)|Exploratory analysis uses summaries and graphs before modelling.|Explore one dataset','Features (25%)|Good features matter; selection removes unhelpful ones.|Create features for user retention','Visualisation (25%)|Bar for categories, line for time, scatter for relationships.|Make three charts','Applications and ethics (15%)|Consider privacy, security and bias.|Discuss one ethics case'],ch:['df.head(), df.info(), df.describe()','df.isna().sum()','df.plot.scatter(x, y)']},
+{n:'Soft Skills II',c:2,m:['Effective speaking|Work on fluency, vocabulary, voice and body language.|Give a 2-minute talk','Group discussion (20%)|Listen, add a point, include others and summarise.|Hold a mock discussion','Social communication (20%)|Small talk, rapport and etiquette.|Practise introductions','Negotiation (20%)|Know your best alternative before you negotiate.|Role-play a negotiation','Meetings (20%)|Notice, agenda, then minutes.|Write an agenda and minutes'],ch:['Agenda: the plan','Minutes: the record']});
+SYL.forEach(s => s.m = s.m.map(x => x.split('|')));
+
+$('subject').innerHTML = SYL.map(s => `<option>${s.n}</option>`).join(''); renderMarks();
+const options = SYL.map((s,i) => `<option value="${i}">${s.n}</option>`).join('');
+function picker(box, draw) {
+  box.innerHTML = `<div class="toolbar"><select aria-label="Subject">${options}</select></div><div></div>`;
+  const sel = box.querySelector('select'), out = box.lastElementChild;
+  (sel.onchange = () => out.innerHTML = draw(SYL[sel.value]))();
+}
+const block = id => { const d = document.createElement('div'); $(id).querySelector('h2').after(d); return d; };
+const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+picker(block('notes'), s => s.m.map(([t,n]) => `<details open class="item"><summary>${t}</summary>${n}</details>`).join('') + '<h3>Your own notes</h3>');
+$('videoList').className = '';
+picker($('videoList'), s => '<div class="tiles">' + s.m.map(([t]) => `<a target="_blank" rel="noopener" href="${yt(s.n + ' ' + t.replace(/ \(.*/,''))}">▶ ${t}</a>`).join('') + '</div>');
+picker($('cheat'), s => s.ch.map(x => `<div class="item"><code>${esc(x)}</code></div>`).join(''));
+
+// Step-by-step roadmap for every subject
+SYL.forEach(s => paths[s.n] = s.m.flatMap(([t,,task],i) => [`Step ${2*i+1}: Study ${t}, using Notes and Videos`, `Step ${2*i+2}: ${task}`])
+  .concat('Final step: revise with the cheatsheet and solve past papers'));
+$('path').innerHTML = Object.keys(paths).map(p => `<option>${p}</option>`).join('');
+$('path').value = SYL[0].n; roadmap();
+
+// Attendance calculator
+db.att ||= {};
+function attCalc() {
+  const t = +$('target').value;
+  $('attCalc').innerHTML = SYL.map((s,i) => {
+    const [a='',h=''] = db.att[s.n] || [];
+    let msg = 'Enter classes attended and held';
+    if (h !== '' && a !== '' && +h > 0) {
+      if (+a > +h) msg = 'Attended cannot exceed held';
+      else if (!(t > 0 && t < 100)) msg = 'Set a target from 1 to 99';
+      else msg = (100*a/h).toFixed(1) + '%: ' + (100*a >= t*h ? `you can miss ${Math.floor(100*a/t - h)} class(es)` : `attend the next ${Math.ceil((t*h - 100*a)/(100-t))} class(es)`);
+    }
+    return `<div class="sub"><b style="min-width:11em">${s.n}</b><label>Attended <input type="number" min="0" value="${a}" onchange="setAtt(${i},0,this.value)"></label><label>Held <input type="number" min="0" value="${h}" onchange="setAtt(${i},1,this.value)"></label><span>${msg}</span></div>`;
+  }).join('');
+}
+function setAtt(i,k,v) { (db.att[SYL[i].n] ||= ['',''])[k] = v === '' ? '' : Math.max(0, Math.floor(+v)); save(); attCalc(); }
+$('target').onchange = attCalc; attCalc();
+
+// CGPA with editable grade cut-offs
+const POINTS = [10,9,8,7,6,5,4];
+db.cuts ||= '80,70,60,55,50,45,35';
+function point(m) { const i = db.cuts.split(',').findIndex(c => m >= +c); return i < 0 ? 0 : POINTS[i] || 0; }
+function gpa() {
+  const ok = db.subs.filter(s => s.c > 0 && s.m !== ''), cr = ok.reduce((a,s) => a + +s.c, 0);
+  const g = cr ? ok.reduce((a,s) => a + s.c * point(+s.m), 0) / cr : 0;
+  $('gpa').textContent = cr ? g.toFixed(2) : '-';
+  $('ring').style.setProperty('--p', g*10);
+  $('pct').textContent = cr ? `Based on ${ok.length} subject(s), ${cr} credits` : 'Enter marks to see your result';
+}
+if (!db.syl) {
+  db.subs = db.subs.filter(s => !(s.n === 'Web Development' && s.m == 78) && !(s.n === 'DBMS' && s.m == 85));
+  SYL.slice(0,7).forEach(s => db.subs.some(x => x.n === s.n) || db.subs.push({n:s.n, c:s.c, m:''}));
+  db.syl = 1; save();
+}
+$('cuts').value = db.cuts;
+$('cuts').onchange = () => { db.cuts = $('cuts').value; save(); gpa(); };
+subjects();
+</script>
+<script>
+const card = (title, text, url) => `<div class="card"><h3>${title}</h3><p>${text}</p>${url ? `<a href="${url}" target="_blank" rel="noopener">Open site</a>` : ''}</div>`;
+const cards = (id, list) => $(id).innerHTML = list.map(x => card(...x)).join('');
+cards('eduCards', [
+ ['SWAYAM','Government online courses. Good for credit and certificate courses.','https://swayam.gov.in'],
+ ['NPTEL','Engineering and science lectures from the IITs and IISc.','https://nptel.ac.in'],
+ ['National Digital Library','Books, papers and past question material.','https://ndl.iitkgp.ac.in'],
+ ['Virtual Labs','Practise lab experiments in the browser.','https://www.vlab.co.in'],
+ ['National Scholarship Portal','Search and apply for government scholarships. Check each closing date.','https://scholarships.gov.in']]);
+cards('womenCards', [
+ ['MWCD Internship','Ministry of Women and Child Development, 2 months in Delhi. For women aged 21 to 40 from non-tier-I cities and rural areas. Reported windows are 1 to 10 March, June, September and December; confirm on the portal.','https://wcd.intern.nic.in'],
+ ['WISE-KIRAN (DST)','Schemes for women in science and technology. Eligibility differs by scheme.','https://dst.gov.in'],
+ ['PM Internship Scheme','Open to all genders. Check the current age and course rules.','https://pminternship.mca.gov.in'],
+ ['AICTE Internship Portal','Internships for technical students.','https://internship.aicte-india.org'],
+ ['Internshala','Search listings and check each employer before applying. Never pay to get an internship.','https://internshala.com']]);
+
+// Department notes: Subject|key points
+const DEPTS = {
+'Computer Science':['Data structures|Array access is O(1). Stack is last in, first out. Queue is first in, first out. A balanced search tree searches in O(log n).','Algorithms|Binary search needs sorted data. Merge sort is O(n log n). Dynamic programming reuses subproblem answers.','Computer networks|TCP is reliable and ordered; UDP is connectionless. DNS maps names to IP addresses.','Software engineering|Requirements, design, build, test, deploy, maintain. Agile works in short iterations.','Your syllabus subjects|Open the Notes tab for module notes on your uploaded subjects.'],
+'Electronics':['Circuit laws|V = IR. KCL: currents at a node sum to zero. KVL: voltages round a loop sum to zero.','Semiconductors|A diode conducts mainly in forward bias. A BJT is current controlled, a MOSFET voltage controlled.','Digital electronics|NAND and NOR are universal gates. Flip-flops store one bit.','Signals|Sample above twice the highest frequency to avoid aliasing.'],
+'Mechanical':['Thermodynamics|First law: energy is conserved. Second law: entropy of an isolated system does not decrease.','Strength of materials|Stress = force / area. Strain = change in length / length. E = stress / strain.','Fluid mechanics|Continuity: A1v1 = A2v2 for incompressible flow. Bernoulli applies to ideal steady flow.','Manufacturing|Casting, forming, machining and joining.'],
+'Civil':['Structures|For equilibrium, the sums of forces and moments are zero.','Concrete|A lower water-cement ratio gives more strength if fully compacted.','Soil mechanics|Effective stress = total stress - pore water pressure.','Surveying|Levelling finds height differences; a theodolite measures angles.'],
+'Commerce':['Accounting|Assets = liabilities + equity. Every entry has equal debits and credits.','Economics|Demand usually falls as price rises, other things equal.','Business law|A contract needs offer, acceptance, consideration and free consent.','Taxation|GST is a tax on supply of goods and services. Check current rates.'],
+'Management':['Functions|Planning, organising, staffing, directing, controlling.','Marketing|The 4 Ps: product, price, place, promotion.','Finance|Break-even units = fixed cost / (price - variable cost per unit).','Human resources|Recruitment, training, appraisal and compensation.']};
+$('dept').innerHTML = Object.keys(DEPTS).map(d => `<option>${d}</option>`).join('');
+function dept() {
+  const q = $('deptSearch').value.toLowerCase();
+  $('deptNotes').innerHTML = DEPTS[$('dept').value].filter(x => x.toLowerCase().includes(q)).map(x => x.split('|'))
+    .map(([t,n]) => `<details class="item" open><summary>${t}</summary>${n}</details>`).join('') || '<p>No matching notes.</p>';
+}
+$('dept').onchange = dept; $('deptSearch').oninput = dept; dept();
+
+// About me
+const ABOUT = ['aName','aCourse','aBio','aSkills','aEmail','aLink'];
+db.about ||= {};
+function about() {
+  const a = db.about;
+  $('profile').innerHTML = `<div class="avatar">${esc((a.aName || '?').trim().charAt(0).toUpperCase())}</div>
+  <h3>${esc(a.aName || 'Your name')}</h3><p>${esc(a.aCourse || 'Your course and semester')}</p>
+  <p>${esc(a.aBio || 'Write a few lines about yourself in the form.')}</p>
+  <p>${(a.aSkills || '').split(',').filter(s => s.trim()).map(s => `<span class="chip">${esc(s.trim())}</span>`).join('')}</p>
+  <p>${esc(a.aEmail || '')}</p>${/^https?:\/\//i.test(a.aLink || '') ? `<a href="${esc(a.aLink)}" target="_blank" rel="noopener">My profile link</a>` : ''}`;
+}
+ABOUT.forEach(id => $(id).value = db.about[id] || '');
+$('aboutForm').onsubmit = e => { e.preventDefault(); ABOUT.forEach(id => db.about[id] = $(id).value.trim()); save(); about(); };
+about();
+</script>
+<script>
+const head = cols => `<div class="row lab">${cols.map(c => `<span>${c}</span>`).join('')}<span></span></div>`;
+const box = (label, value, ph, fn, type='number') => `<input type="${type}" ${type==='number'?'min="0"':''} aria-label="${label}" placeholder="${ph}" value="${esc(value)}" oninput="${fn}">`;
+const stat = (l,v) => `<div><small>${l}</small><b>${v}</b></div>`;
+const panel = (title, big, stats, note) => `<div class="result"><div><small>${title}</small><strong>${big}</strong><small>${note}</small></div><div class="stats">${stats}</div></div>`;
+const clamp = (v,max) => v === '' ? '' : Math.max(0, Math.min(max, +v));
+
+function subjects() {
+  $('subjects').innerHTML = head(['Subject (optional)','Credits','Score']) + db.subs.map((s,i) => `<div class="row">
+    ${box('Subject',s.n,'Subject '+(i+1),`setSub(${i},'n',this.value)`,'text')}
+    ${box('Credits',s.c,'Credits',`setSub(${i},'c',this.value)`)}
+    ${box('Score',s.m,'e.g. 85',`setSub(${i},'m',this.value)`)}
+    <button class="x" aria-label="Remove" onclick="db.subs.splice(${i},1);save();subjects()">✕</button></div>`).join('');
+  gpa();
+}
+function setSub(i,k,v) { db.subs[i][k] = k === 'n' ? v : clamp(v, k === 'm' ? 100 : 10); save(); gpa(); }
+function gpa() {
+  const ok = db.subs.filter(s => +s.c > 0 && s.m !== ''), cr = ok.reduce((a,s) => a + +s.c, 0);
+  const g = cr ? ok.reduce((a,s) => a + s.c * point(+s.m), 0) / cr : 0;
+  $('pct').innerHTML = panel('YOUR CGPA / SGPA', g.toFixed(2), stat('TOTAL CREDITS',cr) + stat('SUBJECTS',ok.length), 'Estimate, based on your grade cut-offs');
+}
+$('addSub').onclick = () => { db.subs.push({n:'',c:'',m:''}); save(); subjects(); };
+
+db.rows ||= SYL.slice(0,7).map(s => ({n:s.n, a:(db.att[s.n]||[])[0] ?? '', h:(db.att[s.n]||[])[1] ?? ''}));
+function attCalc() {
+  $('attCalc').innerHTML = head(['Subject (optional)','Attended','Held']) + db.rows.map((r,i) => `<div class="row">
+    ${box('Subject',r.n,'Subject '+(i+1),`setAtt(${i},'n',this.value)`,'text')}
+    ${box('Attended',r.a,'e.g. 30',`setAtt(${i},'a',this.value)`)}
+    ${box('Held',r.h,'e.g. 40',`setAtt(${i},'h',this.value)`)}
+    <button class="x" aria-label="Remove" onclick="db.rows.splice(${i},1);save();attCalc()">✕</button></div><p class="hint"></p>`).join('');
+  attResult();
+}
+function attResult() {
+  const t = +$('target').value, valid = t > 0 && t < 100;
+  let A = 0, H = 0;
+  const advice = (a,h) => !valid ? 'Set a target from 1 to 99' : 100*a >= t*h ? `You can miss ${Math.floor(100*a/t - h)} class(es)` : `Attend the next ${Math.ceil((t*h - 100*a)/(100-t))} class(es)`;
+  const hints = $('attCalc').querySelectorAll('.hint');
+  db.rows.forEach((r,i) => {
+    let msg = '';
+    if (r.a !== '' && +r.h > 0) {
+      if (+r.a > +r.h) msg = 'Attended cannot be more than held';
+      else { A += +r.a; H += +r.h; msg = `${(100*r.a/r.h).toFixed(1)}%. ${advice(+r.a,+r.h)}`; }
+    }
+    hints[i].textContent = msg;
+  });
+  $('attTotal').innerHTML = panel('OVERALL ATTENDANCE', (H ? (100*A/H).toFixed(2) : '0.00') + '%', stat('ATTENDED',A) + stat('HELD',H), H ? advice(A,H) : 'Enter your classes');
+}
+function setAtt(i,k,v) { db.rows[i][k] = k === 'n' ? v : v === '' ? '' : Math.max(0, Math.floor(+v)); save(); attResult(); }
+$('target').onchange = attResult;
+$('addAtt').onclick = () => { db.rows.push({n:'',a:'',h:''}); save(); attCalc(); };
+
+function resetter(id, run) {
+  const b = $(id);
+  b.onclick = () => { if (b.textContent === 'Reset') return void (b.textContent = 'Confirm reset'); b.textContent = 'Reset'; run(); save(); };
+  b.onblur = () => b.textContent = 'Reset';
+}
+resetter('resetGpa', () => { db.subs = [1,2,3,4].map(() => ({n:'',c:'',m:''})); subjects(); });
+resetter('resetAtt', () => { db.rows = [1,2,3,4].map(() => ({n:'',a:'',h:''})); attCalc(); });
+// Start with empty rows; keep only rows where numbers were entered
+if (!db.blank) {
+  const pad = (list, make) => { while (list.length < 4) list.push(make()); return list; };
+  db.subs = pad(db.subs.filter(s => s.m !== ''), () => ({n:'',c:'',m:''}));
+  db.rows = pad(db.rows.filter(r => r.a !== '' || r.h !== ''), () => ({n:'',a:'',h:''}));
+  db.blank = 1; save();
+}
+subjects(); attCalc();
+</script>
+<script>
+const group = (id, groups) => $(id).innerHTML = groups.map(([t,list]) => `<h3>${t}</h3><div class="grid">${list.map(x => card(...x)).join('')}</div>`).join('');
+group('eduCards', [
+ ['Courses and lectures',[['SWAYAM','Government online courses.','https://swayam.gov.in'],['NPTEL','Lectures from the IITs and IISc.','https://nptel.ac.in']]],
+ ['Library and labs',[['National Digital Library','Books and study material.','https://ndl.iitkgp.ac.in'],['Virtual Labs','Lab experiments in the browser.','https://www.vlab.co.in']]],
+ ['Scholarships',[['National Scholarship Portal','Government scholarships. Check closing dates.','https://scholarships.gov.in']]]]);
+function openNotes(i) {
+  document.querySelector('nav [data-tab="notes"]').click();
+  const sel = $('notes').querySelector('select'); sel.value = i; sel.onchange(); scrollTo(0,0);
+}
+group('womenCards', [
+ ['For women',[['MWCD Internship','2 months in Delhi for women aged 21 to 40 from non-tier-I cities and rural areas. Confirm dates on the portal.','https://wcd.intern.nic.in'],['WISE-KIRAN (DST)','Schemes for women in science and technology.','https://dst.gov.in']]],
+ ['Government, open to all',[['PM Internship Scheme','Check current eligibility.','https://pminternship.mca.gov.in'],['AICTE Internship Portal','For technical students.','https://internship.aicte-india.org']]],
+ ['Private listings',[['Internshala','Never pay to get an internship.','https://internshala.com'],['LinkedIn Jobs','Verify the employer before applying.','https://www.linkedin.com/jobs']]]]);
+</script>
+<script>
+const SEMS = { 2:['Engineering Chemistry','Maths II','OOP with C++','Basic Electronics','French Grammar I','Soft Skills II'], 4:['Computer Graphics','DBMS','Java','Mathematics','Operating Systems','French','Self Reliance'] };
+db.deptNotes ||= {};
+$('sem').innerHTML = [1,2,3,4,5,6,7,8].map(n => `<option value="${n}">Semester ${n}</option>`).join('') + '<option value="0">Other subjects and general revision</option>';
+$('sem').value = 4;
+function dept() {
+  const d = $('dept').value, n = +$('sem').value, q = $('deptSearch').value.toLowerCase();
+  const video = text => `<a target="_blank" rel="noopener" href="${yt(text.replace(/ \(.*/, ''))}">▶ Watch video</a>`;
+  const fold = (t, body) => `<details class="item"${q ? ' open' : ''}><summary>${t}</summary>${body}<br>${video((SYL.some(s => s.n === t) ? '' : d + ' ') + t + ' full lesson')}</details>`;
+  let items = [];
+  if (!n || d !== 'Computer Science') {
+    items = DEPTS[d].map(x => x.split('|'));
+    if (d === 'PG Courses') items = items.filter(([name]) => inSem(name, n));
+    if (d === 'Computer Science') items.push(['Data Science (semester not confirmed)', SYL.find(s => s.n === 'Data Science').m.map(([t,x]) => `<p><b>${t}</b>: ${x}</p>`).join('')]);
+  } else if (d === 'Computer Science') {
+    items = (SEMS[n] || []).map(name => [name, SYL.find(s => s.n === name).m.map(([t,x,task]) => `<p><b>${t}</b>: ${x} <br>Practise: ${task}<br>${video(name + ' ' + t.replace(/ \(.*/, ''))}</p>`).join('')]);
+  }
+  $('deptNotes').innerHTML = items.filter(x => x.join(' ').replace(/<[^>]+>/g, '').toLowerCase().includes(q)).map(x => fold(...x)).join('') || (q ? '<p>No matching notes.</p>' : '<p>No notes here yet. Add your own below.</p>');
+  $('myDept').value = db.deptNotes[d + n] || '';
+  if (n && d !== 'Computer Science' && d !== 'PG Courses') $('deptNotes').insertAdjacentHTML('afterbegin', '<p>These are general revision notes for this department. They are not split by semester.</p>');
+}
+$('dept').onchange = $('sem').onchange = $('deptSearch').oninput = dept;
+$('myDept').oninput = () => { db.deptNotes[$('dept').value + $('sem').value] = $('myDept').value; save(); };
+dept();
+</script>
+<script>
+const NO_GFG = ['French', 'French Grammar I', 'Self Reliance', 'Soft Skills II'];
+const gfg = q => 'https://www.google.com/search?q=' + encodeURIComponent('site:geeksforgeeks.org ' + q);
+picker($('notes').querySelector('h2').nextElementSibling, s => s.m.map(([t,n]) => `<details open class="item"><summary>${t}</summary>${n}<br><a target="_blank" rel="noopener" href="${yt(s.n + ' ' + t.replace(/ \(.*/, ''))}">▶ Watch videos on YouTube</a>${NO_GFG.includes(s.n) ? '' : `<br><a target="_blank" rel="noopener" href="${gfg(s.n + ' ' + t.replace(/ \(.*/, ''))}">Read more on GeeksforGeeks</a>`}</details>`).join('') + '<h3>Your own notes</h3>');
+</script>
+<script>
+DEPTS['Electronics'].push('Network theory|Thevenin: replace a linear network with one voltage source and a series resistance. Maximum power transfers when the load equals that resistance.','Communication|AM varies amplitude, FM varies frequency. FM resists noise better but needs more bandwidth.','Microprocessors|The 8085 is an 8-bit processor with a 16-bit address bus, so it can address 64 KB.');
+DEPTS['Mechanical'].push('Theory of machines|A mechanism needs one fixed link. Planar mobility = 3(n - 1) - 2j - h.','Heat transfer|Conduction, convection and radiation. Fourier law: heat flow is proportional to the temperature gradient.','Machine design|Factor of safety = failure stress / allowable stress.');
+DEPTS['Civil'].push('Fluid mechanics|Pressure in a liquid at depth h is density x g x h.','Transportation|Superelevation tilts a curved road to counter sideways force.','Environmental|BOD measures the oxygen microbes use to break down organic matter in water.');
+DEPTS['Commerce'].push('Cost accounting|Contribution = sales - variable cost.','Auditing|An audit is an independent check of financial statements.','Statistics|Mean is the average, median the middle value, mode the most frequent.');
+DEPTS['Management'].push('Organisational behaviour|Maslow: physiological, safety, social, esteem, self-actualisation.','Operations|Economic order quantity = square root of (2 x demand x order cost / holding cost).','Strategy|SWOT covers strengths, weaknesses, opportunities and threats.');
+dept();
+</script>
+<script>
+function subjectsFor(d, n) {
+  if (d === 'Computer Science' && n) return (SEMS[n] || []).map(name => [name, SYL.find(s => s.n === name).m]);
+  const list = [['General revision', DEPTS[d].map(x => x.split('|'))]];
+  if (d === 'Computer Science') list.push(['Data Science', SYL.find(s => s.n === 'Data Science').m]);
+  return list;
+}
+function browser(host, draw) {
+  host.innerHTML = `<div class="toolbar"><select aria-label="Department">${Object.keys(DEPTS).map(d => `<option>${d}</option>`).join('')}</select><select aria-label="Semester">${$('sem').innerHTML}</select><input aria-label="Search" placeholder="Search"></div><div></div>`;
+  const [dep, sm] = host.querySelectorAll('select'), find = host.querySelector('input'), out = host.lastElementChild;
+  sm.value = 4;
+  const show = () => {
+    const d = dep.value, n = +sm.value, q = find.value.toLowerCase();
+    const found = subjectsFor(d, n).map(([name, mods]) => [name, mods.filter(m => (name + ' ' + m[0] + ' ' + m[1]).toLowerCase().includes(q))]).filter(x => x[1].length);
+    const info = !n || d === 'Computer Science' ? '' : d === 'PG Courses' ? '<p>Semester grouping for PG courses is provisional. Check your timetable.</p>' : '<p>General notes for this department, not split by semester.</p>';
+    out.innerHTML = info + (found.map(([name, mods]) => `<h3>${name}</h3>` + draw(d, name, mods)).join('') || '<p>Nothing here yet for this selection.</p>');
+  };
+  dep.onchange = sm.onchange = find.oninput = show;
+  show();
+}
+const topic = (d, name, t) => (name === 'General revision' ? d : name) + ' ' + t.replace(/ \(.*/, '');
+browser($('notes').querySelector('h2').nextElementSibling, (d, name, mods) => mods.map(([t, x]) => `<details open class="item"><summary>${t}</summary>${x}${NO_GFG.includes(name) ? '' : `<br><a target="_blank" rel="noopener" href="${gfg(topic(d, name, t))}">Read more on GeeksforGeeks</a>`}</details>`).join(''));
+$('notes').querySelector('h2').nextElementSibling.insertAdjacentHTML('afterend', '<h3>Your own notes</h3>');
+browser($('videoList'), (d, name, mods) => '<div class="tiles">' + mods.map(([t]) => `<a target="_blank" rel="noopener" href="${yt(topic(d, name, t) + ' full lesson')}">▶ ${t}</a>`).join('') + '</div>');
+</script>
+<script>
+const career = {
+ 'Career: Web developer':[['Foundation (weeks 1-4)','HTML and CSS','Page structure, forms, flexbox, grid, mobile layouts','Build a responsive profile page'],['Programming (weeks 5-9)','JavaScript and Git','Variables, functions, arrays, the DOM, fetch, commits','Build a to-do app and put it on GitHub'],['Front end (weeks 10-13)','React','Components, props, state, routing','Build a course dashboard'],['Back end (weeks 14-18)','Node.js and databases','REST APIs, SQL, login, validation','Add a server and database to your app'],['Job ready (weeks 19-20)','Deploy and apply','Hosting, README, resume, interview basics','Publish two projects and apply for internships']],
+ 'Career: Data analyst':[['Foundation (weeks 1-3)','Excel and statistics','Lookups, pivot tables, mean, median, spread','Summarise a marks sheet'],['Query (weeks 4-6)','SQL','SELECT, JOIN, GROUP BY, subqueries','Answer ten questions from a sample database'],['Programming (weeks 7-11)','Python and pandas','Cleaning, grouping, plotting','Explore a public dataset'],['Reporting (weeks 12-14)','Power BI','Data models, measures, dashboards','Build a one-page dashboard'],['Job ready (weeks 15-16)','Portfolio','Explain findings clearly','Publish two case studies']],
+ 'Career: Java developer':[['Foundation (weeks 1-4)','Core Java','Syntax, loops, arrays, strings','Solve 30 small programs'],['Core (weeks 5-8)','OOP and collections','Inheritance, interfaces, exceptions, List, Map','Build a library system'],['Problem solving (weeks 9-13)','Data structures','Stacks, queues, trees, searching, sorting','Solve problems every day'],['Back end (weeks 14-18)','SQL and Spring Boot','JDBC, REST APIs, testing','Build a student API'],['Job ready (weeks 19-20)','Deploy and apply','README, resume, mock interviews','Publish the project']]};
+db.road ||= {};
+$('path').innerHTML = [['Semester subjects', SYL.map(s => s.n)], ['Career paths', Object.keys(career)]]
+  .map(([g, l]) => `<optgroup label="${g}">${l.map(x => `<option>${x}</option>`).join('')}</optgroup>`).join('');
+$('path').value = 'DBMS';
+function roadSteps(p) {
+  if (career[p]) return career[p];
+  const mods = SYL.find(s => s.n === p).m;
+  return mods.map(([t, idea, task], i) => [`Module ${i+1} of ${mods.length}`, t, idea, task])
+    .concat([['Final stage', 'Revision and exam practice', 'Revise the cheatsheet and your weak modules', 'Solve past papers with a timer']]);
+}
+function roadmap() {
+  const p = $('path').value, done = db.road[p] ||= [], list = roadSteps(p);
+  const count = done.filter(i => i < list.length).length, pct = Math.round(100 * count / list.length);
+  $('prog').value = pct;
+  $('steps').innerHTML = `<p>${count} of ${list.length} stages complete (${pct}%)</p>` + list.map(([stage, title, learn, task], i) => `<div class="card" style="margin-bottom:12px"><small>${stage}</small><h3>${title}</h3>
+    <p><b>1. Learn:</b> ${learn}</p><p><b>2. Practise:</b> ${task}</p><p><b>3. Check yourself:</b> Explain the main ideas without notes, then redo anything you missed.</p>
+    <p><a target="_blank" rel="noopener" href="${yt((career[p] ? '' : p + ' ') + title + ' tutorial')}">Videos</a> | <a target="_blank" rel="noopener" href="${gfg((career[p] ? '' : p + ' ') + title)}">GeeksforGeeks search</a></p>
+    <label><input type="checkbox" ${done.includes(i) ? 'checked' : ''} onchange="tick(${i})"> Mark as complete</label></div>`).join('');
+}
+function tick(i) { const d = db.road[$('path').value]; d.includes(i) ? d.splice(d.indexOf(i), 1) : d.push(i); save(); roadmap(); }
+$('path').onchange = roadmap;
+roadmap();
+</script>
+<script>
+const INFO = {
+  'Computer Graphics':['C language and basic mathematics','Hearn and Baker, Computer Graphics'],
+  'Mathematics':['Mean, median, mode, probability and calculus','B. S. Grewal, Numerical Methods; Gupta and Kapoor, Mathematical Statistics'],
+  'Maths II':['Calculus and complex numbers','B. S. Grewal, Engineering Mathematics; Kreyszig'],
+  'Engineering Chemistry':['School chemistry','Jain and Jain, Engineering Chemistry'],
+  'OOP with C++':['Programming logic','Balagurusamy; Lafore, Object Oriented Programming using C++'],
+  'Self Reliance':['None listed','K. Davis, Organizational Behaviour']};
+db.done2 ||= {};
+function roadmap() {
+  const p = $('path').value, s = SYL.find(x => x.n === p), done = db.done2[p] ||= [];
+  const link = (url, text) => `<a target="_blank" rel="noopener" href="${url}">${text}</a>`;
+  const step = (id, text) => `<label><input type="checkbox" data-id="${id}" ${done.includes(id) ? 'checked' : ''}> ${text}</label>`;
+  const phase = (title, about, body) => `<div class="card" style="margin-bottom:12px"><h3>${title}</h3><p>${about}</p>${body}</div>`;
+  let html;
+  if (s) {
+    const [need, books] = INFO[p] || [];
+    html = phase('Stage 1: Get ready', need ? 'Before you start: ' + need + '.' : 'Start by knowing what the course covers.',
+        step('a', 'Read the full syllabus and marking scheme') + step('b', 'Revise the basics you need') + step('c', 'Collect class notes and past papers') + (books ? `<p><b>Books:</b> ${books}</p>` : ''))
+      + s.m.map(([t, , task], i) => {
+        const w = +(t.match(/(\d+)%/) || [])[1] || Math.round(100 / s.m.length), name = t.replace(/ \(.*/, '');
+        return phase(`Stage 2, Module ${i+1}: ${t}`, `About ${Math.max(1, Math.round(w * .24))} day(s) of a 30-day plan. ${link(yt(p + ' ' + name), 'Video')}${NO_GFG.includes(p) ? '' : ' | ' + link(gfg(p + ' ' + name), 'Reading')}`,
+          step(i+'r', 'Learn: read the notes and watch a lesson') + step(i+'w', 'Write the main ideas in your own words') + step(i+'p', 'Practise: ' + task) + step(i+'t', 'Self-check: explain the topic without notes'));
+      }).join('')
+      + phase('Stage 3: Revise and test', 'Keep about the last 6 days for this.', step('v', 'Revise weak modules, highest weightage first') + step('m', 'Solve a past paper against the clock') + step('f', 'Review your mistakes and revise them again'));
+  } else {
+    html = phase('Learning path', 'Finish each skill with a small piece of work before moving on.', paths[p].map((x, i) => step('k'+i, `${x} (${link(yt(x + ' tutorial'), 'video')})`)).join(''));
+  }
+  $('steps').innerHTML = `<p id="done"></p>` + html;
+  progress();
+}
+function progress() {
+  const boxes = [...$('steps').querySelectorAll('input')], n = boxes.filter(b => b.checked).length;
+  $('prog').value = boxes.length ? 100 * n / boxes.length : 0;
+  $('done').textContent = `${n} of ${boxes.length} steps completed`;
+}
+$('steps').onchange = e => {
+  const done = db.done2[$('path').value], id = e.target.dataset.id;
+  e.target.checked ? done.push(id) : done.splice(done.indexOf(id), 1);
+  save(); progress();
+};
+$('path').onchange = roadmap;
+roadmap();
+</script>
+<script>
+const M = (s) => s.split('~').map(x => x.split('|'));
+[['Maths III','Linear PDE (15%)|Form a PDE by eliminating constants or functions; solve first order linear forms.|Solve Lagrange equations~Non-linear PDE (10%)|Charpit’s method handles general first order equations.|Apply Charpit’s method~Applications of PDE (30%)|Separation of variables solves heat, wave and Laplace equations.|Solve the three standard equations~Fourier series (20%)|Even functions have cosine terms, odd functions sine terms.|Find half range series~Fourier transforms (25%)|Know sine and cosine transforms and their inverses.|Evaluate standard transforms'],
+['Software Engineering','Introduction (20%)|Models: waterfall, prototype, incremental, spiral.|Compare the models~Metrics and planning (20%)|Basic COCOMO: E = a × KLOC^b.|Solve COCOMO numericals~Requirements, design, coding (20%)|An SRS states what to build. Aim for high cohesion and low coupling.|Write a short SRS~Reliability, testing, maintenance (25%)|An error causes a fault, which can lead to a failure.|Design test cases~UML (15%)|Use case, class, sequence and activity diagrams.|Draw diagrams for a library system'],
+['Digital Electronics and COA','Digital electronics (25%)|K-maps simplify Boolean functions. A multiplexer selects one input.|Design adders, multiplexers and converters~Computer organisation (20%)|Instruction cycle: fetch, decode, execute.|Trace an instruction cycle~CPU (20%)|Addressing modes say where the operand is.|Give an example of each mode~Memory (20%)|Cache is small and fast; virtual memory uses disk to extend main memory.|Compare mapping functions~Pipelining and multiprocessors (15%)|Hazards: structural, data, control.|Draw a pipeline timing diagram'],
+['Python','Fundamentals (20%)|Python is dynamically typed and uses indentation.|Write loops and functions~Data structures (20%)|Lists are mutable, tuples are not. Dictionaries map keys to values.|Use list and dictionary methods~Advanced concepts (20%)|Modules, packages and file handling.|Read and write a file~NumPy (20%)|Arrays support fast element-wise operations.|Practise slicing and broadcasting~Pandas (20%)|Series is one-dimensional, DataFrame two-dimensional.|Clean and group a dataset'],
+['Data Structures','Introduction (15%)|Time and space complexity describe cost.|Find the Big-O of loops~Stacks and queues (15%)|Stack is LIFO, queue is FIFO.|Implement both in C~Linked lists (20%)|Nodes are joined by pointers.|Insert, delete and reverse a list~Trees (20%)|Inorder traversal of a BST gives sorted keys.|Do all traversals~Searching and sorting (15%)|Binary search needs sorted data.|Trace quick and merge sort~Graphs (15%)|Store as an adjacency matrix or list.|Trace BFS and DFS']
+].forEach(([n, m]) => { SYL.push({n, c:4, m:M(m), ch:[]}); paths[n] = []; $('path').add(new Option(n)); });
+SEMS[3] = ['Maths III','Software Engineering','Digital Electronics and COA','Python','Data Structures'];
+
+// Semester 1 syllabus
+[['Applied Physics for Engineers',4,[
+'Wave Optics (20%)|Interference: coherent sources, superposition, conditions, thin films (parallel and wedge), Newton’s rings. Diffraction: Fresnel and Fraunhofer, single slit and N slits. Polarisation: birefringence, Nicol prism, optical activity.|Derive the condition for Newton’s rings',
+'Electromagnetic Theory (20%)|Scalar and vector fields, gradient, divergence, curl, Gauss and Stokes theorems, Gauss’s law and its differential form, Ampere’s law, displacement current, Maxwell’s equations in free space and isotropic media.|Write all four Maxwell equations and explain each',
+'Introduction to Quantum Mechanics (20%)|Planck’s law, wave-particle duality, de Broglie waves, photoelectric effect, Compton scattering, phase and group velocity, Davisson-Germer experiment, uncertainty principle, wave function, operators, expectation values.|Solve photoelectric and de Broglie numericals',
+'Applied Quantum Mechanics (15%)|Time dependent and time independent Schrödinger equations. Particle in a one-dimensional box, energy eigenvalues and eigenfunctions.|Derive the energy levels of a particle in a box',
+'Semiconductors and Superconductivity (25%)|Band theory, intrinsic and extrinsic semiconductors, Fermi energy, density of states, effective mass, carrier concentration, p-n junction, diode equation, avalanche and Zener breakdown, Meissner effect, Type I and II superconductors, BCS theory.|Sketch diode characteristics and compare breakdown types']],
+['Programming in C',3,[
+'Introduction to Computers (15%)|History, von Neumann architecture, memory hierarchy, I/O devices, system and application software, number systems and conversions, binary and floating point arithmetic.|Convert numbers between binary, octal and hexadecimal',
+'Programming in C (20%)|History and structure of C, variables, constants, data types, operators, precedence and associativity, formatted input and output.|Write a program that uses each operator type',
+'Fundamental Features in C (20%)|if, else, switch, break, continue, for, while, do-while, storage classes, preprocessor, command line arguments.|Print patterns and prime numbers using loops',
+'Arrays and Functions (20%)|1-D and 2-D arrays, matrix computations, function prototypes, return values, arguments, variable arguments, recursion.|Multiply two matrices and write a recursive factorial',
+'Advanced Features in C (25%)|Pointers, arrays of pointers, passing arrays, strings and the string library, structures, unions, file handling.|Store student records in a file using structures']],
+['Computer Organization and Operating Systems',4,[
+'Basic Structure and Operating Systems (20%)|Bus structures, processor clock and performance equation, OS goals and structure, system calls, batch, multiprogramming, multitasking, time sharing, parallel, distributed and real-time OS.|Compare the types of operating system',
+'Process Management (20%)|Process states and control, threads, preemptive and non-preemptive scheduling: FCFS, SJF, RR, priority. Thread and real-time scheduling, ps, fork, join, exec, wait.|Solve FCFS, SJF and RR scheduling numericals',
+'Machine Instructions and Programs (20%)|Memory addresses and operations, instruction sequencing, addressing modes, assembly language, basic I/O, stacks, queues, subroutines, instruction encoding.|Give an example of each addressing mode',
+'Input Output Organization (20%)|Accessing I/O devices, interrupts and interrupt hardware, DMA, buses, interface circuits, PCI, SCSI and USB.|Explain DMA with a diagram',
+'Memory System (20%)|Semiconductor RAM, ROM, speed, size and cost, cache mapping functions, replacement algorithms, performance.|Compare direct, associative and set-associative mapping']],
+['Environmental Studies',2,[
+'Scope and Natural Resources (20%)|Multidisciplinary nature, sustainable development, land degradation, deforestation, water use and conflicts, renewable and non-renewable energy.|Write a short case study on water or energy use',
+'Ecosystems, Biodiversity and Pollution (60%)|Ecosystem structure and energy flow, food webs, succession, forest, grassland, desert and aquatic ecosystems, biodiversity levels and hot spots, threats, conservation, air, water, soil, noise and nuclear pollution, solid waste.|Draw a food web and compare in-situ with ex-situ conservation',
+'Social Issues and Human Population (20%)|Climate change, ozone depletion, acid rain, environment laws, Montreal and Kyoto protocols, CBD, population growth, resettlement, disaster management, Chipko, Silent Valley and Bishnoi movements.|Make a table of environment laws and their aims']],
+['French Culture and Language',2,[
+'Introduction to French (15%)|Francophone countries, introducing yourself, asking about others, greetings and leave-taking, personal information.|Introduce yourself in French',
+'A Rendez-vous (15%)|Numbers, spelling, telling the time, time expressions, classroom language, fixing a meeting.|Arrange a meeting with a time and place',
+'Visiting a Place (25%)|Describing a person, identifying people, objects and places, family relations.|Describe your family',
+'An Interview (25%)|Descriptions, nationalities, professions, -er verbs, pronominal verbs in the present tense.|Write an interview with a celebrity',
+'At the Discotheque (20%)|Positive and negative replies, asking questions, conversation, daily activities.|Describe your day and ask five questions']],
+['Soft Skill Enhancement I',2,[
+'Concept of Communication (20%)|Definition, process, barriers, effective communication, formal and grapevine communication, vertical, diagonal and horizontal flow.|Give one example of each barrier',
+'Self-Introduction (20%)|Importance, components, structure, non-verbal cues, cultural sensitivity, digital introductions.|Record a one-minute introduction',
+'Speech Skills (20%)|Pronunciation, role play, connected speech, reading aloud, extempore speech.|Give a two-minute extempore talk',
+'Reading Comprehension (20%)|Passage types, purpose and structure, question types, skimming and scanning.|Skim a passage, then scan it for answers',
+'Group Discussion (20%)|Purpose, types, objectives, roles, etiquette and rules.|Hold a mock group discussion']]
+].forEach(([n, c, m]) => { SYL.push({n, c, m:M(m.join('~')), ch:[]}); paths[n] = []; $('path').add(new Option(n)); });
+SEMS[1] = ['Applied Physics for Engineers','Programming in C','Computer Organization and Operating Systems','Environmental Studies','French Culture and Language','Soft Skill Enhancement I'];
+NO_GFG.push('French Culture and Language','Soft Skill Enhancement I');
+[...$('notes').querySelectorAll('select'), ...$('videoList').querySelectorAll('select')].forEach(s => s.onchange());
+dept();
+
+</script>
+<style>
+main h2[data-icon] { color:#fff; padding:20px 24px; border-radius:18px; background:linear-gradient(120deg,#2563eb,#7c3aed,#db2777,#2563eb); background-size:300% 100%; animation:flow 10s ease infinite; }
+h2[data-icon]::before { content:attr(data-icon); display:inline-block; margin-right:12px; animation:bob 3s ease-in-out infinite; }
+.hero { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:20px; margin-bottom:24px; }
+.hero svg { width:min(100%,380px); height:auto; } .hero div { flex:1 1 240px; }
+.hero strong { display:block; font:600 2.2rem 'Source Serif 4',serif; background:linear-gradient(90deg,#2563eb,#db2777); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.fly { animation:bob 4s ease-in-out infinite; } .late { animation-delay:-2s; }
+</style>
+<script>
+const ICONS = { notes:'📝', videos:'🎬', roadmap:'🗺️', qp:'📄', edu:'🎓', women:'💼', depts:'🏛️', about:'👋' };
+for (const [id, icon] of Object.entries(ICONS)) $(id).querySelector('h2').dataset.icon = icon;
+$('dashboard').insertAdjacentHTML('afterbegin', `<div class="hero">
+<svg viewBox="0 0 400 260" role="img" aria-label="Books, a laptop and a graduation cap">
+<circle cx="200" cy="130" r="120" fill="#7c3aed" opacity=".12"/>
+<rect x="110" y="90" width="180" height="115" rx="10" fill="#1e293b"/><rect x="120" y="100" width="160" height="95" rx="4" fill="#38bdf8"/>
+<path d="M135 170l30-25 25 12 35-40 40 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M85 205h230l-14 18H99z" fill="#64748b"/>
+<g class="fly"><path d="M75 55l55-24 55 24-55 24z" fill="#1e3a8a"/><path d="M100 68v24q30 18 60 0V68l-30 13z" fill="#2563eb"/><path d="M185 55v34" stroke="#f59e0b" stroke-width="4"/></g>
+<g class="fly late"><rect x="300" y="70" width="60" height="16" rx="4" fill="#db2777"/><rect x="294" y="88" width="68" height="16" rx="4" fill="#f59e0b"/><rect x="302" y="106" width="56" height="16" rx="4" fill="#10b981"/></g>
+<g class="fly late" fill="#f59e0b"><circle cx="50" cy="150" r="9"/><circle cx="345" cy="180" r="6"/><circle cx="240" cy="40" r="7"/></g></svg>
+<div><strong>Welcome to StudentAadda</strong><p>Learn, plan and grow. Choose a section from the menu above.</p></div></div>`);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Paste your values from Supabase: Project Settings > API
+const SUPABASE_URL = 'https://jenzybibqmkfsivhkstc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_WeaeB1SZgVucIOZDLLeMbw_Y1GlhgTK';   // never use the service_role key here
+
+(() => {
+  const FIELDS = { aName:'name', aCourse:'course', aBio:'bio', aSkills:'skills', aEmail:'email', aLink:'link' };
+  const say = t => $('cloudMsg').textContent = t;
+  if (!SUPABASE_URL.startsWith('https://') || SUPABASE_KEY.startsWith('PASTE_') || !window.supabase) {
+    return;
+  }
+  $('cloudBox').hidden = false;
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  let user = null;
+  const show = data => { db.about = data; save(); ABOUT.forEach(id => $(id).value = data[id] || ''); about(); };
+
+  async function load() {
+    const { data, error } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+    if (error) return say('Could not load your profile: ' + error.message);
+    if (!data) return say('Signed in as ' + user.email + '. Fill in the form and select Save profile.');
+    show(Object.fromEntries(Object.entries(FIELDS).map(([id, col]) => [id, data[col] || ''])));
+    say('Signed in as ' + user.email + '. Profile loaded.');
+  }
+
+  sb.auth.onAuthStateChange((event, session) => {
+    const next = session?.user || null, changed = next?.id !== user?.id;
+    user = next;
+    $('authForm').hidden = !!user; $('signOut').hidden = !user;
+    if (event === 'SIGNED_OUT') { show({}); say('Signed out.'); }
+    else if (!user) say('Sign in to save your profile online.');
+    else if (changed) setTimeout(load);
+  });
+
+  $('authForm').onsubmit = async e => {
+    e.preventDefault();
+    const signUp = e.submitter?.value === 'up';
+    const login = { email: $('authEmail').value.trim(), password: $('authPass').value };
+    say('Please wait...');
+    const { data, error } = signUp ? await sb.auth.signUp(login) : await sb.auth.signInWithPassword(login);
+    if (error) return say(error.message);
+    $('authForm').reset();
+    if (signUp && !data.session) say('Check your email to confirm the account, then sign in.');
+  };
+  $('signOut').onclick = () => sb.auth.signOut();
+
+  const saveLocal = $('aboutForm').onsubmit;
+  $('aboutForm').onsubmit = async e => {
+    saveLocal(e);
+    if (!user) return say('Saved in this browser only. Sign in to save online.');
+    const row = { id: user.id, updated_at: new Date().toISOString() };
+    for (const [id, col] of Object.entries(FIELDS)) row[col] = db.about[id];
+    say('Saving...');
+    const { error } = await sb.from('profiles').upsert(row);
+    say(error ? 'Could not save online: ' + error.message : 'Profile saved to Supabase.');
+  };
+})();
+</script>
+<script>
+// Two picked playlists for each Semester 1 subject
+const BEST = {
+ 'Applied Physics for Engineers':[['Engineering Physics, 1st year (Hindi)','PLuAADu3OvBt495Awir13ZNM-gv5IwLGQy'],['Quantum Mechanics for B.Tech first year','PL_u2iJUox0Xr85esTVHIKExLMYPGlMvvW']],
+ 'Programming in C':[['Neso Academy: C Programming','PLBlnK6fEyqRj9lld8sWIUNwlKfdUoPd1Y'],['CodeWithHarry: C (Hindi)','PLu0W_9lII9ahIappRPN0MCAgtOu3lQjQi']],
+ 'Computer Organization and Operating Systems':[['Gate Smashers: Operating System (Hindi)','PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p'],['Neso Academy: Computer Organization','PLBlnK6fEyqRjC2nTHdeUtWFkoiPVespkc']],
+ 'Environmental Studies':[['EVS, all first year chapters','PLIC0i9IRboHb19v2dF0yuenG7xDOGJLeP'],['EVS in Hindi','PLIC0i9IRboHYyBdqIRRnVnjPp2VAqd8uN']],
+ 'French Culture and Language':[['French for beginners, DELF A1','PLG9B-38BksIVqmbdIVUOQxsS9AyFEpilq'],['French conversation A1','PLSPmNKwbbSjw0e-RCpRhi04cBkWoEg0Zh']],
+ 'Soft Skill Enhancement I':[['Soft Skills, B.Tech 1st year','PL8nHpqzOrbFB6X0NuSUGX495zN4SzBcd6'],['Professional Communication Skills, 1st year','PL9RcWoqXmzaKWxaNoDhW4O1kA0hK9AYys']]
+};
+const link = (href, text) => `<a target="_blank" rel="noopener" href="${href}">▶ ${text}</a>`;
+browser($('videoList'), (d, name, mods) => (BEST[name] ? '<p><b>Top 2 playlists</b></p><div class="tiles">' + BEST[name].map(([t, id]) => link('https://www.youtube.com/playlist?list=' + id, t)).join('') + '</div><p><b>Search by topic</b></p>' : '')
+  + '<div class="tiles">' + mods.map(([t]) => link(yt(topic(d, name, t) + ' full lesson'), t)).join('') + '</div>');
+const videoSem = $('videoList').querySelector('[aria-label=Semester]');
+videoSem.value = 1; videoSem.onchange();
+</script>
+<script>
+// Postgraduate courses. Module format: title and weightage, notes, practice task
+const PG = [
+['Operating System Theories and Practices',[
+['Introduction (10%)','Functions of an OS; batch, multiprogramming, time-sharing, parallel, distributed and real-time systems.','Compare the OS types'],
+['Process Management (15%)','System components, calls, programs and structure; process concept and scheduling, multithreading, interprocess communication, semaphores, virtual machines.','Solve a producer-consumer problem with semaphores'],
+['CPU Scheduling and Deadlocks (25%)','Scheduling criteria and algorithms, multiprocessor and real-time scheduling, deadlock prevention, avoidance, detection and recovery.','Work a Banker’s algorithm example'],
+['Memory Management (25%)','Swapping, paging, segmentation, virtual memory, demand paging, page replacement, thrashing.','Compare FIFO, LRU and optimal replacement'],
+['File and Device Management (15%)','Access methods, directories, protection, file allocation, device drivers, disk structure and scheduling.','Solve disk scheduling numericals'],
+['Linux Operating System (10%)','History, design principles, interfaces, process, memory and file management, interprocess communication.','Practise basic process and file commands']]],
+['Data Communication and Networking',[
+['Data Communication (20%)','Network basics, analog and digital data, Internet architecture, transmission and impairments, LANs, WANs.','Compare analog and digital transmission'],
+['Application and Transport Layers (20%)','Application layer protocols and services; TCP reliability and sessions; UDP.','Draw the TCP three-way handshake'],
+['Network Layer and Addressing (20%)','Routing, congestion control, IPv4 addressing and subnetting.','Solve subnetting problems'],
+['Data Link and Physical Layers (25%)','Media access control, framing, flow and error control, HDLC, encoding, multiplexing, transmission media.','Compare stop-and-wait with sliding window'],
+['Ethernet and Case Study (15%)','Ethernet frame and media access, hubs, switches, ARP, planning and cabling a LAN.','Plan a small LAN']]],
+['Core Java',[
+['Introduction to Java (15%)','OOP concepts, Java features, data types, variables, arrays, operators, control statements, command line arguments.','Find the sum of a harmonic series'],
+['Object Oriented Features (20%)','Classes, constructors, overloading, inheritance, overriding, abstract classes, interfaces, final, static, super, garbage collection.','Demonstrate method overriding'],
+['Exceptions and Multithreading (20%)','try, catch, finally, throw, throws, user-defined exceptions, thread creation, priorities, synchronisation.','Print odd and even numbers using two threads'],
+['Java Packages (15%)','Creating and importing packages, java.lang, input and output streams, files, string handling.','Create an Arithmetic package'],
+['GUI and Event Driven Programming (15%)','Applet life cycle, graphics, AWT, event handling, layout managers, Swing.','Build a simple calculator'],
+['Networking and JDBC (15%)','java.net, TCP/IP and datagram programming, JDBC architecture, connections and SQL statements.','Read records from a database using JDBC']]],
+['Professional and Business Communication',[
+['Workplace Communication (10%)','Stages, barriers, channels and goals of organisational communication.','Give an example of each barrier'],
+['Team Building and Leadership (20%)','Listening, nonverbal and interpersonal communication, problem solving, leadership, feedback.','Practise giving constructive feedback'],
+['Presentation Skills (20%)','Preparation, delivery, holding attention, handling questions, slides.','Give a five-minute presentation'],
+['Communication Strategy and Writing (10%)','7 Cs, unbiased language, writing process, messages, letters, memos, reports and visuals.','Write a memo'],
+['Communicating in the Digital World (10%)','Netiquette, email, messaging, blogging, social media and online presence.','Draft a professional email'],
+['Intercultural Communication and Persuasion (10%)','Culture, gender, nonverbal differences, persuasion strategies and use of evidence.','Rewrite a message for a different audience'],
+['Career Skills (20%)','Cover letter, résumé, follow-up, group discussion and interviews.','Write your résumé']]],
+['Quantitative Aptitude',[
+['Ratios, Equations and Speed (40%)','Ratio, time and speed, time and work, profit and loss, indices, logarithms, equations, straight lines, inequalities.','Solve ten time and work problems'],
+['Combinatorics, Numbers and Series (25%)','Simple and compound interest, annuities, permutations, combinations, AP and GP, sets, functions, limits, continuity.','Solve AP, GP and combination problems'],
+['Reasoning and Data Interpretation (35%)','Data presentation, mean, median, mode, dispersion, correlation, regression, probability, expected value.','Draw a histogram and find the standard deviation']]],
+['Object Oriented Software Engineering',[
+['Object Oriented Concepts (20%)','Traditional and object-oriented methods; object, class, abstraction, interface, aggregation, composition, generalisation, polymorphism.','Model a library as classes'],
+['Modelling with UML (20%)','Class, use case, sequence, collaboration, statechart, activity, component and deployment diagrams.','Draw use case and sequence diagrams'],
+['Reuse Based Design (20%)','Components, application families, class-based component design, Object Constraint Language, design patterns.','Apply one design pattern'],
+['Quality Metrics (25%)','Chidamber and Kemerer metrics: WMC, DIT, NOC, CBO, RFC, LCOM; Lorenz and Kidd metrics; project metrics.','Calculate the CK metrics for a small design'],
+['Design Metrics and Testing (15%)','MOOD metrics, class-level random testing, multiple class testing, tests from behaviour models.','Write test cases for one class']]],
+['Software Project Planning and Management',[
+['Project Management Fundamentals (20%)','Triple constraint, project life cycle, stakeholders, process groups and knowledge areas.','List the stakeholders of a project'],
+['Project Integration Management (20%)','Project charter, project management plan, Step Wise planning, directing and managing execution.','Write a project charter'],
+['Monitor and Control Project Work (20%)','Performance reports, integrated change control, change requests and plan updates.','Draft a change request'],
+['Close Project or Phase (20%)','Accepted deliverables, final product transition and process asset updates.','Make a project closure checklist'],
+['Scope and Quality Case Studies (20%)','Collect requirements, define scope, create a WBS, verify and control scope, quality planning, assurance and control.','Create a work breakdown structure']]]
+];
+PG.forEach(([n, m]) => { SYL.push({n, c:4, m, ch:[]}); paths[n] = []; $('path').add(new Option(n)); });
+NO_GFG.push('Professional and Business Communication');
+DEPTS['PG Courses'] = PG.map(([n, m]) => n + '|' + m.map(([t, x, task]) => `<p><b>${t}</b>: ${x}<br>Practise: ${task}</p>`).join(''));
+$('dept').add(new Option('PG Courses'));
+// PG subjects by semester. PROVISIONAL: change the lists to match your college timetable.
+const PG_SEMS = {
+ 1:['Operating System Theories and Practices','Data Communication and Networking','Core Java','Professional and Business Communication','Quantitative Aptitude','Object Oriented Software Engineering','Software Project Planning and Management'],
+ 2:['Introduction to Data Analytics','Network Security and Cryptography','Cognitive Analytics and Social Skills','Basic Aptitude Skill Enhancement'],
+ 3:['Internet of Everything','Machine Learning using Python','Cloud Computing and its Applications','Human Computer Interface','Design and Analysis of Algorithms','Professional Ethics and Social Responsibility','Basic Aptitude Skill Enhancement II'],
+ 4:['Principles of Compiler Design','Advanced Java']
+};
+const inSem = (name, n) => !n || (PG_SEMS[n] || []).includes(name);
+const ugSubjects = subjectsFor;
+subjectsFor = (d, n) => d === 'PG Courses' ? PG.filter(([name]) => inSem(name, n)) : ugSubjects(d, n);
+const notesHost = $('notes').querySelector('h2').nextElementSibling;
+browser(notesHost, (d, name, mods) => mods.map(([t, x]) => `<details open class="item"><summary>${t}</summary>${x}${NO_GFG.includes(name) ? '' : `<br>${link(gfg(topic(d, name, t)), 'Read more on GeeksforGeeks')}`}</details>`).join(''));
+const drawVideos = (d, name, mods) => (BEST[name] ? '<p><b>Top 2 playlists</b></p><div class="tiles">' + BEST[name].map(([t, id]) => link('https://www.youtube.com/playlist?list=' + id, t)).join('') + '</div><p><b>Search by topic</b></p>' : '')
+  + '<div class="tiles">' + mods.map(([t]) => link(yt(topic(d, name, t) + ' full lesson'), t)).join('') + '</div>';
+browser($('videoList'), drawVideos);
+const sem1 = $('videoList').querySelector('[aria-label=Semester]');
+sem1.value = 1; sem1.onchange();
+</script>
+<script>
+// Subjects added from the uploaded syllabus files. Format: title~notes~practice
+const M7 = s => s.trim().split('\n').map(x => x.split('~'));
+const NEW = [
+['Basic Aptitude Skill Enhancement',2,`Quantitative Ability: Basic Numeracy (25%)~Number systems, LCM and HCF, surds and indices, percentages.~Solve 20 numeracy questions
+Quantitative Ability: General Mental Ability (25%)~Profit and loss, simple and compound interest, time and work, ratio and proportion.~Solve time and work problems
+Logical Reasoning (25%)~Blood relations, directions, number and letter series, calendars, seating arrangement.~Attempt a timed reasoning set
+Soft Skills (25%)~Self introduction, group discussion, effective CV, presentation skills, email etiquette.~Write your CV and record an introduction`],
+['Internet of Everything',3,`What Is the IoE (20%)~How the Internet evolved into the IoE, and its benefits for people and organisations.~List three IoE examples around you
+Pillars of the IoE (20%)~People, process, data and things, and how they connect.~Map one system to the four pillars
+Connecting the Unconnected (20%)~IoT in home and industry, protocol suites, network access.~Design a home IoE network in Packet Tracer
+Transitioning to the IoE (20%)~IT and OT convergence, M2M, M2P and P2P, privacy and security.~List the risks of one IoE solution
+Bringing It All Together (20%)~Business what-if scenarios and an IoE healthcare model.~Write a short IoE case study`],
+['Network Security and Cryptography',3,`Introduction (25%)~Attacks, services, mechanisms, classical ciphers, stream and block ciphers.~Encrypt a message with Caesar and Playfair ciphers
+Secret Key Cryptography (10%)~Feistel structure, confusion and diffusion, DES, Triple DES, modes of operation.~Trace one Feistel round
+Public Key Cryptography (15%)~Modular arithmetic, Euclidean algorithm, Fermat, Euler, AES (a symmetric cipher listed in this module), RSA.~Work a small RSA example
+Authentication Standards (15%)~MACs, hash functions, SHA, digital signatures.~Compare a MAC with a digital signature
+Key Management (10%)~Key distribution and Diffie-Hellman exchange.~Work a Diffie-Hellman example
+Web Security (15%)~Kerberos, access control lists, email security, IPsec, SSL and SET.~Draw the Kerberos message flow
+System Security (10%)~Intrusion detection, viruses, worms, firewalls, VPN.~Compare firewall types`],
+['Introduction to Data Analytics',4,`Operational Analytics (25%)~Analytics in business, big data in context, operational value in data.~Give two operational analytics examples
+Analytical Platform (25%)~Priorities, decision criteria, business case, governance, privacy, staffing.~Write a one page business case
+SPSS I (25%)~Importing files, variable view, merging, recoding, computing, splitting and selecting data, frequency tables.~Import and clean a dataset
+SPSS II (25%)~Descriptive statistics, inference, correlation and exporting results.~Run descriptives and export them`],
+['Design and Analysis of Algorithms',3,`Introduction to Algorithms (25%)~Complexity, asymptotic notation, recurrences, insertion, selection, quick and heap sort.~Solve recurrences and code two sorts
+Data Structures and Collections (10%)~BST, red-black trees, binomial heaps, disjoint sets.~Implement union-find
+Optimization Techniques (20%)~Dynamic programming (matrix chain, LCS) and greedy (activity selection, Huffman).~Code LCS and Huffman coding
+Advanced Array Problems (15%)~Two sum, Kadane, trapping rain water, smallest missing positive, candy distribution.~Solve each problem and note its complexity
+Graphs (15%)~Components, BFS, DFS, rotten oranges, minimum spanning trees.~Code BFS, DFS and Prim
+NP Completeness (15%)~Polynomial time verification, reductions, NP-complete problems.~Explain one reduction`],
+['Cloud Computing and its Applications',3,`Cloud Fundamentals (20%)~Characteristics, IaaS, PaaS, SaaS, public and private clouds, virtualisation.~Compare the service models
+Cloud Applications (20%)~Deploying web services and their architecture.~Deploy a simple web page
+Cloud Services Management (25%)~Reliability, availability, security, performance and cloud economics.~Compare the cost of two providers
+Application Development (15%)~Service creation and development environments, such as Google App Engine.~Build a small cloud app
+Security and Migration (20%)~Threats and countermeasures, governance, risk, compliance, choosing what to migrate.~Write a migration checklist`],
+['Cognitive Analytics and Social Skills',2,`Cognitive Analytics and Social Cognition (20%)~Self models, Johari Window, self esteem, assertiveness, creativity, Six Thinking Hats, attribution, stereotyping.~Draw your Johari Window
+Attitudes and Emotional Intelligence (15%)~Components of attitudes, emotions, emotional intelligence at work.~Keep an emotion journal for a week
+Leadership and Managing Excellence (15%)~Teams, leadership styles, change, sociometry, personal branding, time management.~Make a sociogram of a group activity
+Conflict Resolution and Negotiation (20%)~Conflict types and styles, mediation, negotiation stages and persuasion.~Role play a negotiation
+Values and Ethics (15%)~Values versus ethics, moral values, character building.~Discuss an ethical dilemma
+Resilience and Agility (15%)~Locus of control, ABC technique, stress management, VUCA.~Apply the ABC technique to a setback`]
+];
+NEW.forEach(([n, c, t]) => { const m = M7(t); PG.push([n, m]); SYL.push({n, c, m, ch:[]}); paths[n] = []; $('path').add(new Option(n)); $('subject').add(new Option(n)); });
+NO_GFG.push('Cognitive Analytics and Social Skills');
+DEPTS['PG Courses'] = PG.map(([n, m]) => n + '|' + m.map(([t, x, task]) => `<p><b>${t}</b>: ${x}<br>Practise: ${task}</p>`).join(''));
+[$('notes'), $('videoList')].forEach(el => el.querySelectorAll('select').forEach(s => s.onchange()));
+dept();
+</script>
+<script>
+(() => {
+const make = s => s.split('\n').map(x => x.split('~'));
+const reg = (n, c, m) => { SYL.push({n, c, m, ch:[]}); paths[n] = []; $('path').add(new Option(n)); $('subject').add(new Option(n)); };
+[['Human Computer Interface',3,`Introduction (20%)~Interaction design, human memory and reasoning, devices, interaction models, ergonomics, paradigms.~Compare two interaction styles
+Design and Implementation (30%)~Design process, screen layout, universal design, prototyping, usability engineering, heuristics, user centred design.~Make a paper prototype
+Evaluation (10%)~Goals, expert evaluation, user evaluation, choosing a method.~Run a heuristic evaluation of one app
+Models and Theories (20%)~Cognitive models, collaboration models, task analysis, dialog notation, hypertext and the web.~Do a task decomposition
+Applications (20%)~Speech interfaces, information visualisation, ubiquitous computing, case studies.~Write one case study`],
+['Professional Ethics and Social Responsibility',2,`Philosophy and Ethics (25%)~Deontology, utilitarianism, virtue and rights theories, values, moral dilemmas.~Judge one dilemma using two theories
+Ethics at the Workplace (20%)~Codes, rights, whistle blowing, CSR, conflicts of interest.~Analyse a conflict of interest
+Ethical Considerations (20%)~Intellectual property, confidentiality, natural justice, complaint procedures, legal aspects.~List types of intellectual property
+Global Issues (15%)~Corporate governance, environmental ethics, Sustainable Development Goals, sector ethics.~Link a business to two SDGs
+Research Ethics and Integrity (20%)~Falsification, fabrication, plagiarism, redundant publication, authorship, COPE.~Check a draft for citation problems`],
+['Machine Learning using Python',4,`Estimation and Bayesian Learning~Maximum likelihood estimation, generative and discriminative models, sufficient statistics, Bayesian learning.~Estimate a Gaussian in Python
+Regression~Linear, ridge, lasso and Bayesian regression, basis functions.~Compare ridge and lasso
+Learning Theory~PAC learning, VC dimension, bias and variance.~Plot a learning curve
+Classification~LDA, logistic regression, perceptron, SVM and kernels, decision trees, neural networks.~Train three classifiers
+Clustering and Pattern Mining~k-means, k-medoids, hierarchical, DBSCAN, spectral clustering, Apriori, FP-Growth.~Cluster a dataset`],
+['Principles of Compiler Design',3,`Lexical Analysis (30%)~Compiler structure, regular expressions, grammars, DFA and NFA.~Convert a regular expression to a DFA
+Parsing (25%)~Top down and bottom up parsing, LL grammars, operator precedence, YACC, error handling.~Build an LL(1) table
+Symbol Tables (15%)~Contents, data structures and handling of symbol tables.~Design a symbol table
+Run Time and Intermediate Code (15%)~Storage administration, three address code, quadruples, triples, syntax trees.~Write quadruples for an expression
+Optimisation and Code Generation (15%)~Folding, redundant expressions, loops, DAGs, code generation issues.~Draw a DAG for a basic block`],
+['Advanced Java',4,`Introduction to J2EE (25%)~Multitier applications, client, web and business tiers, containers.~Draw the tier diagram
+JDBC (15%)~Driver types, packages, connections, statements and queries.~Query a database
+Servlets (15%)~Life cycle, initialisation, service methods, sessions.~Write a login servlet
+Java Server Pages (20%)~Expressions, scriptlets, declarations, actions.~Build a JSP page
+Enterprise Beans (25%)~Session, entity and message driven beans and their life cycles.~Compare the bean types`],
+['Basic Aptitude Skill Enhancement II',2,`General Mental Ability (25%)~Advanced number system, mixtures and related topics.~Solve mixture problems
+Applied and Engineering Mathematics (25%)~Surds, indices, permutations and combinations.~Solve P and C problems
+Data Interpretation (25%)~Line graphs and other charts, data sufficiency.~Practise data sufficiency
+Logical Reasoning (25%)~Seating arrangement, calendars.~Attempt a timed set`]
+].forEach(([n, c, t]) => { const m = make(t); PG.push([n, m]); reg(n, c, m); });
+[['Written Expression and Comprehension in French I',2,`A Visit to France (20%)~Talking about visiting countries and cities.~Describe a trip
+Participating in Class (15%)~Teacher instructions and classmates’ suggestions.~Write five classroom instructions
+Reunion of Old Friends (30%)~Passé composé with avoir.~Tell what you did last year
+Cuisine of France (20%)~French eating habits and meal vocabulary.~Describe a meal
+Keep in Touch (15%)~Emails to family and friends, accepting invitations.~Write a short email`],
+['Soft Skill Enhancement III',2,`Resume Writing (20%)~Tailoring and designing a professional resume.~Tailor your resume to one job
+Effective Speaking (20%)~Functions of speaking and structuring a message.~Give a short talk
+Presentation Skills (20%)~Audio-visual aids and non-verbal communication.~Present five slides
+Group Discussion (20%)~Types and strategies.~Hold a mock discussion
+Personal Interview (20%)~Behavioural questions and difficult questions.~Do a mock interview`]
+].forEach(([n, c, t]) => { reg(n, c, make(t)); SEMS[3].push(n); NO_GFG.push(n); });
+DEPTS['PG Courses'] = PG.map(([n, m]) => n + '|' + m.map(([t, x, task]) => `<p><b>${t}</b>: ${x}<br>Practise: ${task}</p>`).join(''));
+[$('notes'), $('videoList')].forEach(el => el.querySelectorAll('select').forEach(s => s.onchange()));
+dept();
+})();
+</script>
+<script>
+// Books section: suggested reading for each subject
+(() => {
+// Each entry: "Title|Author", separated by ~
+const BOOKS = {
+'Semester 1': {
+ 'Applied Physics for Engineers':'A Textbook of Engineering Physics|Avadhanulu and Kshirsagar~Optics|Ajoy Ghatak~Concepts of Modern Physics|Arthur Beiser',
+ 'Programming in C':'The C Programming Language|Kernighan and Ritchie~Programming in ANSI C|E. Balagurusamy~Let Us C|Yashavant Kanetkar',
+ 'Computer Organization and Operating Systems':'Computer Organization|Hamacher, Vranesic and Zaky~Operating System Concepts|Silberschatz, Galvin and Gagne',
+ 'Environmental Studies':'Textbook of Environmental Studies|Erach Bharucha~Perspectives in Environmental Studies|Kaushik and Kaushik',
+ 'French Culture and Language':'Alter Ego+ A1|Hachette FLE~Saison 1|Didier',
+ 'Soft Skill Enhancement I':'Technical Communication|Meenakshi Raman and Sangeeta Sharma~Communication Skills|Sanjay Kumar and Pushp Lata'},
+'Semester 2': {
+ 'Engineering Chemistry':'Engineering Chemistry|Jain and Jain~A Textbook of Engineering Chemistry|Shashi Chawla',
+ 'Maths II':'Higher Engineering Mathematics|B. S. Grewal~Advanced Engineering Mathematics|Erwin Kreyszig',
+ 'OOP with C++':'Object Oriented Programming with C++|E. Balagurusamy~Object-Oriented Programming in C++|Robert Lafore',
+ 'Basic Electronics':'Electronic Devices and Circuit Theory|Boylestad and Nashelsky~Electronic Principles|Albert Malvino',
+ 'French Grammar I':'Grammaire progressive du français|CLE International',
+ 'Soft Skills II':'Business Communication Today|Bovée and Thill~Getting to Yes|Fisher and Ury'},
+'Semester 3': {
+ 'Written Expression and Comprehension in French I':'À Propos A1|Andant, Metton, Nachon and Nugue',
+ 'Soft Skill Enhancement III':'Effective Business Communication|Krizan, Merrier, Logan and Williams',
+ 'Maths III':'Higher Engineering Mathematics|B. S. Grewal~Advanced Engineering Mathematics|Erwin Kreyszig',
+ 'Software Engineering':'Software Engineering: A Practitioner’s Approach|Roger Pressman~Software Engineering|Ian Sommerville',
+ 'Digital Electronics and COA':'Digital Design|M. Morris Mano~Computer System Architecture|M. Morris Mano',
+ 'Python':'Python Crash Course|Eric Matthes~Python for Data Analysis|Wes McKinney',
+ 'Data Structures':'Data Structures Using C|Reema Thareja~Introduction to Algorithms|Cormen, Leiserson, Rivest and Stein'},
+'Semester 4': {
+ 'Computer Graphics':'Computer Graphics|Hearn and Baker~Procedural Elements for Computer Graphics|David F. Rogers',
+ 'DBMS':'Database System Concepts|Silberschatz, Korth and Sudarshan~Fundamentals of Database Systems|Elmasri and Navathe',
+ 'Java':'Java: The Complete Reference|Herbert Schildt~Head First Java|Sierra and Bates',
+ 'Mathematics':'Numerical Methods in Engineering and Science|B. S. Grewal~Fundamentals of Mathematical Statistics|Gupta and Kapoor',
+ 'Operating Systems':'Operating System Concepts|Silberschatz, Galvin and Gagne~Modern Operating Systems|Andrew Tanenbaum',
+ 'French':'Alter Ego+ A1|Hachette FLE',
+ 'Self Reliance':'Organizational Behavior|Stephen Robbins and Timothy Judge~The 7 Habits of Highly Effective People|Stephen Covey'},
+'Postgraduate': {
+ 'Human Computer Interface':'Human-Computer Interaction|Dix, Finlay, Abowd and Beale~Designing the User Interface|Ben Shneiderman',
+ 'Professional Ethics and Social Responsibility':'Human Values and Professional Ethics|Suresh and Raghavan~Foundations of Ethics and Management|B. P. Banerjee',
+ 'Machine Learning using Python':'Pattern Recognition and Machine Learning|Christopher Bishop~Hands-On Machine Learning|Aurélien Géron',
+ 'Principles of Compiler Design':'Compilers: Principles, Techniques and Tools|Aho, Lam, Sethi and Ullman',
+ 'Advanced Java':'J2EE: The Complete Reference|Jim Keogh~J2EE Bible|Couch and Steinberg',
+ 'Basic Aptitude Skill Enhancement II':'Quantitative Aptitude for Competitive Examinations|R. S. Aggarwal',
+ 'Basic Aptitude Skill Enhancement':'A Modern Approach to Verbal and Non-Verbal Reasoning|R. S. Aggarwal~Quantitative Aptitude for Competitive Examinations|R. S. Aggarwal',
+ 'Internet of Everything':'Designing the Internet of Things|McEwen and Cassimally~Internet of Things: A Hands-On Approach|Bahga and Madisetti',
+ 'Network Security and Cryptography':'Cryptography and Network Security|William Stallings~Applied Cryptography|Bruce Schneier~Cryptography and Network Security|Atul Kahate',
+ 'Introduction to Data Analytics':'The Analytics Revolution|Bill Franks~Big Data Analytics for Dummies|Michael Wessler',
+ 'Design and Analysis of Algorithms':'Introduction to Algorithms|Cormen, Leiserson and Rivest~Fundamentals of Computer Algorithms|Horowitz, Sahni and Rajasekaran',
+ 'Cloud Computing and its Applications':'Cloud Computing: A Practical Approach|Velte, Velte and Elsenpeter~Enterprise Cloud Computing|Gautam Shroff',
+ 'Cognitive Analytics and Social Skills':'Working with Emotional Intelligence|Daniel Goleman~You Can Win|Shiv Khera~Emotional Intelligence at Work|Dalip Singh',
+ 'Operating System Theories and Practices':'Operating System Concepts|Silberschatz, Galvin and Gagne~Linux Kernel Development|Robert Love',
+ 'Data Communication and Networking':'Data Communications and Networking|Behrouz Forouzan~Computer Networking: A Top-Down Approach|Kurose and Ross',
+ 'Core Java':'Java: The Complete Reference|Herbert Schildt~Core Java|Cay Horstmann',
+ 'Professional and Business Communication':'Business Communication Today|Bovée and Thill',
+ 'Quantitative Aptitude':'Quantitative Aptitude for Competitive Examinations|R. S. Aggarwal~How to Prepare for Quantitative Aptitude for the CAT|Arun Sharma',
+ 'Object Oriented Software Engineering':'Object-Oriented Software Engineering|Bruegge and Dutoit~Design Patterns|Gamma, Helm, Johnson and Vlissides',
+ 'Software Project Planning and Management':'Software Project Management|Hughes and Cotterell~A Guide to the PMBOK|Project Management Institute'},
+'General reading': {
+ 'Career and self-growth':'Atomic Habits|James Clear~Deep Work|Cal Newport~Wings of Fire|A. P. J. Abdul Kalam',
+ 'Coding skills':'Clean Code|Robert C. Martin~The Pragmatic Programmer|Hunt and Thomas'}
+};
+
+const nav = document.querySelector('nav');
+nav.querySelector('[data-tab="notes"]').insertAdjacentHTML('afterend', '<button data-tab="books">Books</button>');
+document.querySelector('main').insertAdjacentHTML('beforeend', `<section id="books" hidden>
+<h2 data-icon="📚">Books</h2>
+<p>Suggested reading. Check your college’s prescribed list and edition before buying.</p>
+<div class="toolbar"><select id="bookSem" aria-label="Semester">${Object.keys(BOOKS).map(k => `<option>${k}</option>`).join('')}</select>
+<input id="bookSearch" placeholder="Search all books by title, author or subject"></div>
+<div id="bookList"></div></section>`);
+
+function showBooks() {
+  const q = $('bookSearch').value.trim().toLowerCase();
+  const groups = q ? Object.values(BOOKS) : [BOOKS[$('bookSem').value]];
+  $('bookList').innerHTML = groups.flatMap(g => Object.entries(g)).map(([subject, list]) => {
+    const cards = list.split('~').map(b => b.split('|'))
+      .filter(([t, a]) => `${subject} ${t} ${a}`.toLowerCase().includes(q))
+      .map(([t, a]) => `<div class="card"><h3>${esc(t)}</h3><p>${esc(a)}</p>
+        <a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=bks&q=${encodeURIComponent(t + ' ' + a)}">Find this book</a></div>`).join('');
+    return cards && `<h3>${subject}</h3><div class="grid">${cards}</div>`;
+  }).join('') || '<p>No matching books. Try another title, author or subject.</p>';
+}
+$('bookSem').value = 'Semester 4';
+$('bookSem').onchange = $('bookSearch').oninput = showBooks;
+showBooks();
+
+const btn = nav.querySelector('[data-tab="books"]');
+btn.onclick = () => {
+  nav.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== 'books');
+};
+})();
+</script>
+</body>
+</html>
